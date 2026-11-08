@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "accomplice:icon.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": ["\uEC3A"]
+    }
+  ]
+}

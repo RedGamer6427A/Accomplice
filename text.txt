@@ -1,0 +1,65 @@
+<aqua>Spectating
+<aqua>Starting
+<aqua>Waiting
+
+
+
+<underlined>Players</underlined>
+
+<br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:JuggiNuggiJAVA/><bold>‌‌</bold><#FF8A00>JuggiNuggiJAVA<bold></bold> </#FF8A00><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:KiryXA305/><bold>‌‌</bold><#FF4242>KiryXA305      <bold>‌‌</bold> </#FF4242><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Koray0_0/><bold>‌‌</bold><#90FF3D>Koray0_0       <bold></bold> </#90FF3D><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Rocketman1269/><bold>‌‌</bold><#90FF3D>Rocketman1269<bold>‌</bold> </#90FF3D><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Starlightexe/><bold>‌‌</bold><#73CDFF>Starlightexe   <bold>‌‌‌</bold> </#73CDFF><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:TVV53/><bold>‌‌</bold><#FF61B5>TVV53           <bold>‌‌</bold> </#FF61B5><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Teatree3/><bold>‌‌</bold><#FF61B5>Teatree3       <bold>‌‌</bold> </#FF61B5><br>  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:ichiraku0w/><bold>‌‌</bold><#8354CC>ichiraku0w      <bold>‌</bold> </#8354CC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:nooby1q4/><bold>‌‌</bold><#FF4242>nooby1q4       <bold></bold> </#FF4242><br><br><#808080>☠</#808080><gray> Dead </gray><dark_gray>/ </dark_gray><dark_red>☠ </dark_red><gray>Corpse Found
+</gray><br><br><br><underlined>Roles
+</underlined><br>  <#90FF3D>█<bold>‌‌</bold></#90FF3D>2 innocents <bold>‌</bold>  <#FF61B5>█<bold>‌‌</bold></#FF61B5>2 doctors   <bold>‌</bold>  <#FF8A00>█<bold>‌‌</bold></#FF8A00>1 accomplice<bold></bold><br>  <#73CDFF>█<bold>‌‌</bold></#73CDFF>1 detective <bold>‌‌‌</bold>  <#FF4242>█<bold>‌‌</bold></#FF4242>2 traitors   <bold>‌</bold>  <#8354CC>█<bold>‌‌</bold></#8354CC>1 fiend       <bold></bold>
+
+
+<#BCFF4F>⏩</#BCFF4F> Starting the game with: <#FF4242>2 traitors<white>, <#FF8A00>1 accomplice<white>, <#8354CC>1 fiend<white>, <#73CDFF>1 detective<white>, <#FF61B5>2 doctors<white>, <#90FF3D>4 innocents</#90FF3D></white></#FF61B5></white></#73CDFF></white></#8354CC></white></#FF8A00></white></#FF4242><#90FF3D>
+<#BCFF4F>⏩</#BCFF4F><white> Vote for a map!
+<bold><red>!</red></bold> You were killed by <yellow>RotemRotem<white>.
+<#BCFF4F>⏩</#BCFF4F> The game is starting in <yellow>20</yellow> seconds!
+
+
+                        <bold>‌</bold>You are an <#FF8A00>accomplice</#FF8A00><#FF8A00></#FF8A00><#FF8A00></#FF8A00>!
+                         <bold>‌‌‌</bold>You are a <#73CDFF>detective</#73CDFF><#73CDFF></#73CDFF><#73CDFF></#73CDFF>!
+                         <bold>‌‌</bold>You are an <#90FF3D>innocent</#90FF3D><#90FF3D></#90FF3D><#90FF3D></#90FF3D>!
+
+                         <#397ACC>⏵</#397ACC> <#C4DEFF>LapisBlockGuy<#C4DEFF><gray>:</gray><white> who is my <#FF8A00>acc<white>?
+
+                         <gold>◎<white> Everyone has just received <yellow>2 coins<white>!
+                         <hover:show_text:'<dark_gray>Discovered by Ocros'><dark_red>☠</dark_red><yellow> RedGamer6427A</yellow> was found dead as an <#90FF3D>innocent</#90FF3D><#90FF3D></#90FF3D><#90FF3D></#90FF3D><#90FF3D></#90FF3D></hover>.
+                         <dark_gray>⏵</dark_gray> <#959595>Ocros<#959595><gray>:</gray><#D4D4D4> :)
+                         <dark_gray>☠</dark_gray> <#FF8A00>Ocros</#FF8A00> was killed by <#FF4242>JuggiNuggiJAVA</#FF4242>.
+                                                    <bold>‌</bold>You are a <#FF61B5>doctor</#FF61B5><#FF61B5></#FF61B5><#FF61B5></#FF61B5>!
+                                                    <red>-<yellow> JanekSz</yellow></red> left the game.
+                                                    <#BCFF4F>⏩</#BCFF4F><white> Vote for a map!
+
+
+
+
+<underlined>Players</underlined>
+
+
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:Coach_WasHere/><bold>‌‌</bold><#90FF3D>Coach_WasHere<bold>‌‌</bold>  <bold>‌‌</bold></#90FF3D><!shadow><gray>☠<bold>‌</bold></gray></!shadow><head:RedGamer6427A/><bold>‌‌</bold><#FF61B5>RedGamer6427A<bold>‌‌</bold> </#FF61B5>
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:Darqnt/><bold>‌‌</bold><#FF8A00>Darqnt           <bold>‌‌</bold>  <bold>‌‌</bold></#FF8A00><bold>‌‌‌‌‌‌‌‌‌</bold><head:SaltSugarFat/><bold>‌‌</bold><#FF4242>SaltSugarFat   <bold>‌‌‌</bold> </#FF4242>
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:Farbschaf/><bold>‌‌</bold><#90FF3D>Farbschaf      <bold>‌‌‌</bold>  <bold>‌‌</bold></#90FF3D><!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:bwabwachat27/><bold>‌‌</bold><#73CDFF>bwabwachat27  <bold>‌‌</bold> </#73CDFF>
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:ItsAuree/><bold>‌‌</bold><#90FF3D>ItsAuree         <bold></bold>  <bold>‌‌</bold></#90FF3D><bold>‌‌‌‌‌‌‌‌‌</bold><head:nvct/><bold>‌‌</bold><#FF4242>nvct              <bold>‌‌</bold> </#FF4242>
+  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Jeffree225/><bold>‌‌</bold><#FF61B5>Jeffree225     <bold>‌‌</bold>  <bold>‌‌</bold></#FF61B5><bold>‌‌‌‌‌‌‌‌‌</bold><head:pl4yr/><bold>‌‌</bold><#8354CC>pl4yr             <bold>‌</bold> </#8354CC>
+  <!shadow><gray>☠<bold>‌</bold></gray></!shadow><head:LapisBlockGuy/><bold>‌‌</bold><#73CDFF>LapisBlockGuy  <bold>‌‌</bold>  <bold>‌‌</bold></#73CDFF><bold>‌‌‌‌‌‌‌‌‌</bold><head:solturne/><bold>‌‌</bold><#FF4242>solturne         <bold>‌</bold> </#FF4242>
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:Majkl11/><bold>‌‌</bold><#FF61B5>Majkl11          <bold>‌‌</bold>  <bold>‌‌</bold></#FF61B5><!shadow><gray>☠<bold>‌</bold></gray></!shadow><head:zjemcilizaczka/><bold>‌‌</bold><#90FF3D>zjemcilizaczka  <bold></bold> </#90FF3D>
+  <!shadow><gray>☠<bold>‌</bold></gray></!shadow><head:NefariousCookie/><bold>‌‌</bold><#8354CC>NefariousCookie<bold></bold>  <bold>‌‌</bold></#8354CC>    <bold>‌‌‌‌</bold><#8354CC>                    <bold></bold> </#8354CC>
+  <!shadow><dark_red>☠<bold>‌</bold></dark_red></!shadow><head:Oh_Deepslate/><bold>‌‌</bold><#90FF3D>Oh_Deepslate   <bold>‌</bold>  <bold>‌‌</bold></#90FF3D>    <bold>‌‌‌‌</bold><#90FF3D>                    <bold></bold> </#90FF3D>
+  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Pizzacracker/><bold>‌‌</bold><#FF8A00>Pizzacracker   <bold>‌</bold>  <bold>‌‌</bold></#FF8A00>    <bold>‌‌‌‌</bold><#FF8A00>                    <bold></bold> </#FF8A00>
+
+<#808080>☠</#808080><gray> Dead </gray><dark_gray>/ </dark_gray><dark_red>☠ </dark_red><gray>Corpse Found
+</gray>
+
+
+<underlined>Roles
+</underlined>
+  <#90FF3D>█<bold>‌‌</bold></#90FF3D>5 innocents  <bold>‌‌‌</bold>  <#FF61B5>█<bold>‌‌</bold></#FF61B5>3 doctors    <bold>‌‌‌</bold>  <#FF8A00>█<bold>‌‌</bold></#FF8A00>2 accomplices<bold></bold>
+  <#73CDFF>█<bold>‌‌</bold></#73CDFF>2 detectives <bold>‌‌‌</bold>  <#FF4242>█<bold>‌‌</bold></#FF4242>3 traitors    <bold>‌‌‌</bold>  <#8354CC>█<bold>‌‌</bold></#8354CC>2 fiends       <bold></bold>
+
+
+<underlined>Players</underlined>
+
+<br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Coach_WasHere/><bold>‌‌</bold><#CCCCCC>Coach_WasHere <bold>‌‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:TheCrazySp1der/><bold>‌‌</bold><#CCCCCC>TheCrazySp1der<bold></bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Darqnt/><bold>‌‌</bold><#CCCCCC>Darqnt            <bold>‌‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:The_Blue_Friend/><bold>‌‌</bold><#CCCCCC>The_Blue_Friend<bold>‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Deloptin/><bold>‌‌</bold><#CCCCCC>Deloptin           <bold>‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:bwabwachat27/><bold>‌‌</bold><#CCCCCC>bwabwachat27   <bold>‌‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:ItsAuree/><bold>‌‌</bold><#CCCCCC>ItsAuree          <bold></bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:chompy7767/><bold>‌‌</bold><#CCCCCC>chompy7767      <bold></bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Jeffree225/><bold>‌‌</bold><#CCCCCC>Jeffree225      <bold>‌‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:kasanae_teto/><bold>‌‌</bold><#CCCCCC>kasanae_teto    <bold>‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Majkl11/><bold>‌‌</bold><#CCCCCC>Majkl11           <bold>‌‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:lavadoggy/><bold>‌‌</bold><#CCCCCC>lavadoggy        <bold>‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:MininManiac/><bold>‌‌</bold><#CCCCCC>MininManiac       <bold>‌‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:mahan_W/><bold>‌‌</bold><#CCCCCC>mahan_W          <bold>‌‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:NefariousCookie/><bold>‌‌</bold><#CCCCCC>NefariousCookie <bold></bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:p8tro/><bold>‌‌</bold><#CCCCCC>p8tro              <bold></bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:Pizzacracker/><bold>‌‌</bold><#CCCCCC>Pizzacracker    <bold>‌</bold>  <bold>‌‌</bold></#CCCCCC><bold>‌‌‌‌‌‌‌‌‌</bold><head:solturne/><bold>‌‌</bold><#CCCCCC>solturne          <bold>‌</bold> </#CCCCCC><br>  <bold>‌‌‌‌‌‌‌‌‌</bold><head:RedGamer6427A/><bold>‌‌</bold><#73CDFF>RedGamer6427A <bold>‌‌</bold>  <bold>‌‌</bold></#73CDFF><bold>‌‌‌‌‌‌‌‌‌</bold><head:zjemcilizaczka/><bold>‌‌</bold><#CCCCCC>zjemcilizaczka   <bold></bold> </#CCCCCC><br><br><dark_red>☠ </dark_red><gray>Corpse Found
+</gray><br><br><br><underlined>Roles
+</underlined><br>  <#90FF3D>█<bold>‌‌</bold></#90FF3D>6 innocents  <bold>‌‌‌</bold>  <#FF61B5>█<bold>‌‌</bold></#FF61B5>4 doctors    <bold>‌‌‌</bold>  <#FF8A00>█<bold>‌‌</bold></#FF8A00>2 accomplices<bold></bold><br>  <#73CDFF>█<bold>‌‌</bold></#73CDFF>2 detectives <bold>‌‌‌</bold>  <#FF4242>█<bold>‌‌</bold></#FF4242>4 traitors    <bold>‌‌‌</bold>  <#8354CC>█<bold>‌‌</bold></#8354CC>2 fiends       <bold></bold>

@@ -1,0 +1,44 @@
+package dev.redgamer6427a.accomplice.util;
+
+
+import lombok.Getter;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Getter
+public class RoundDataManager {
+
+    private final Map<String, RoundPlayer> players = new HashMap<>();
+
+    private static RoundDataManager current;
+
+    public static void reset() {
+        current = new RoundDataManager();
+    }
+
+    public static RoundDataManager getCurrent() {
+        if (current == null) RoundDataManager.reset();
+        return current;
+    }
+
+    public void submitData(Map<String, RoundPlayer> roundPlayers) {
+        for (RoundPlayer roundPlayer : roundPlayers.values()) {
+            if (players.containsKey(roundPlayer.getName()) && roundPlayer.getRole() != null && players.get(roundPlayer.getName()).getRole() == null) {
+                players.get(roundPlayer.getName()).setRole(roundPlayer.getRole());
+                Messages.displayDebugMessage("Setting "+roundPlayer.getName() + " to " + roundPlayer.getRole());
+            }
+            if (players.containsKey(roundPlayer.getName()) && players.get(roundPlayer.getName()).getBodyStatus().ordinal() < roundPlayer.getBodyStatus()
+                                                                                                                                        .ordinal()) {
+                players.get(roundPlayer.getName()).setBodyStatus(roundPlayer.getBodyStatus());
+                Messages.displayDebugMessage("Setting "+roundPlayer.getName() + " to " + roundPlayer.getBodyStatus());
+            }
+
+            if (!players.containsKey(roundPlayer.getName())) {
+                players.put(roundPlayer.getName(), roundPlayer);
+            }
+        }
+    }
+
+
+}

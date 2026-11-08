@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "accomplice",
+  "version": "${version}",
+  "name": "Accomplice",
+  "description": "If you know, you know.",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/accomplice/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "dev.redgamer6427a.accomplice.AccompliceDataGenerator"
+    ],
+    "client": [
+      "dev.redgamer6427a.accomplice.AccompliceClient"
+    ],
+    "main": [
+      "dev.redgamer6427a.accomplice.Accomplice"
+    ]
+  },
+  "mixins": [
+    "accomplice.mixins.json"
+
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
