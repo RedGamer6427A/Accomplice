@@ -18,6 +18,11 @@ import java.io.InputStream;
 import java.util.List;
 
 public class Utilities {
+    private static final int[][] FACES = {{8, 0, 40, 0},  // top
+            {8, 8, 40, 8},  // front
+            {16, 8, 48, 8}   // side
+    };
+
     public static String properCase(String s) {
         if (s == null || s.isEmpty()) return s;
         return s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
@@ -30,6 +35,16 @@ public class Utilities {
                     widest, font.width(
                             MiniUtil.fromMini("<head:" + p.getName() + "><b>\u200C\u200C\u200C</b>" + p.getName()))
             );
+        return widest;
+    }
+
+    public static int getMaxMapTextWidth(Font font, List<MapData> maps, int init) {
+        int widest = init;
+        for (MapData map : maps) {
+            widest = Math.max(widest, font.width(MiniUtil.fromMini(map.name())));
+            widest = Math.max(widest, font.width(MiniUtil.fromMini("by " + map.author())));
+        }
+
         return widest;
     }
 
@@ -74,11 +89,23 @@ public class Utilities {
         return (r << 16) | (g << 8) | b;
     }
 
-    public static void fillGradientHorizontal(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2,
-                                              int colorFrom, int colorTo) {
-        ((GuiGraphicsExtractorAccessor) g).getGuiRenderState().addGuiElement(
-                HGradientRenderState.create(new Matrix3x2f(g.pose()), x1, y1, x2, y2,
-                                            colorFrom, colorTo, g.scissorStack.peek()));
+    public static void fillGradientHorizontal(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int colorFrom,
+                                              int colorTo) {
+        ((GuiGraphicsExtractorAccessor) g).getGuiRenderState()
+                                          .addGuiElement(
+                                                  HGradientRenderState.create(
+                                                          new Matrix3x2f(g.pose()), x1, y1, x2, y2, colorFrom, colorTo,
+                                                          g.scissorStack.peek()
+                                                  ));
+    }
+
+    public static void desaturate(GuiGraphicsExtractor graphics,
+                                  int x0, int y0, int x1, int y1, float amount) {
+        int alpha = Math.round(Math.clamp(amount, 0f, 1f) * 255f);
+        if (alpha == 0) return;
+
+        graphics.nextStratum();
+        graphics.fill(x0, y0, x1, y1, (alpha << 24) | 0x808080);
     }
 
     public static int[] getHeadPixels(PlayerSkin skin) {
@@ -92,7 +119,7 @@ public class Utilities {
         for (int y = 0; y < 8; y++) {
             for (int x = 0; x < 8; x++) {
                 int base = img.getPixel(8 + x, 8 + y);
-                int hat  = img.getPixel(40 + x, 8 + y);
+                int hat = img.getPixel(40 + x, 8 + y);
                 out[y * 8 + x] = blend(base, hat);
             }
         }
@@ -110,12 +137,6 @@ public class Utilities {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
-    private static final int[][] FACES = {
-            {8, 0,  40, 0},  // top
-            {8, 8,  40, 8},  // front
-            {16, 8, 48, 8}   // side
-    };
-
     public static int headColor(NativeImage img) {
         long r = 0, g = 0, b = 0;
         int n = 0;
@@ -123,8 +144,7 @@ public class Utilities {
         for (int[] f : FACES) {
             for (int y = 0; y < 8; y++) {
                 for (int x = 0; x < 8; x++) {
-                    int px = blend(img.getPixel(f[0] + x, f[1] + y),
-                                   img.getPixel(f[2] + x, f[3] + y));
+                    int px = blend(img.getPixel(f[0] + x, f[1] + y), img.getPixel(f[2] + x, f[3] + y));
                     r += (px >> 16) & 0xFF;
                     g += (px >> 8) & 0xFF;
                     b += px & 0xFF;
@@ -143,8 +163,9 @@ public class Utilities {
         if (tex instanceof DynamicTexture dyn) {
             return headColor(dyn.getPixels());
         }
-        try (InputStream in = mc.getResourceManager().getResourceOrThrow(body.texturePath()).open();
-             NativeImage img = NativeImage.read(in)) {
+        try (InputStream in = mc.getResourceManager()
+                                .getResourceOrThrow(body.texturePath())
+                                .open(); NativeImage img = NativeImage.read(in)) {
             return headColor(img);
         } catch (IOException e) {
             return 0xFFFFFFFF;
@@ -160,8 +181,9 @@ public class Utilities {
         if (tex instanceof DynamicTexture dyn) {
             return headColor(dyn.getPixels());
         }
-        try (InputStream in = mc.getResourceManager().getResourceOrThrow(body.texturePath()).open();
-             NativeImage img = NativeImage.read(in)) {
+        try (InputStream in = mc.getResourceManager()
+                                .getResourceOrThrow(body.texturePath())
+                                .open(); NativeImage img = NativeImage.read(in)) {
             return headColor(img);
         } catch (Exception e) {
             return 0xFFFF0000;

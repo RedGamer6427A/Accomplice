@@ -72,3 +72,5 @@
 <gold>◴ <gray><green>36.0</green>/<green>17.1</green>/<red>59.8</red><yellow>, </yellow><green>38.0</green>/<green>16.9</green>/<red>96.8</red><yellow>, </yellow><green>35.7</green>/<green>13.3</green>/<red>102.5
 
 <gold>🔥<white> <red>LagSlayer detected!<white> Attempting to recover the game automatically. However, if anything goes wrong, please re-join the game.
+
+<#2AD42A>✔</#2AD42A> <yellow>Sinister Sanctuary</yellow> will be the next map.
