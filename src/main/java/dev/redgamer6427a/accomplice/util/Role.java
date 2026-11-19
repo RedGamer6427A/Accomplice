@@ -8,7 +8,7 @@ public enum Role {
     DETECTIVE(Team.CIVILIANS, 2, "#73CDFF"),
     DOCTOR(Team.CIVILIANS, 0, "#FF61B5"),
     ACCOMPLICE(Team.CRIMINALS, 0, "#FF8A00"),
-    TRAITOR(Team.CRIMINALS, 4,"#FF4242"),
+    TRAITOR(Team.CRIMINALS, 4, "#FF4242"),
     FIEND(Team.FIENDS, 0, "#8354CC"),
 
 
@@ -21,5 +21,16 @@ public enum Role {
         this.team = team;
         this.startCoins = startCoins;
         this.color = color;
+
     }
+
+    public int intColor() {
+
+        String hex = color;
+
+        if (hex.startsWith("#")) hex = hex.substring(1);
+        if (hex.length() == 6) hex = "FF" + hex;
+        return (int) Long.parseLong(hex, 16);
+    }
+
 }

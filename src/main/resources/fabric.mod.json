@@ -11,7 +11,7 @@
   "environment": "client",
   "entrypoints": {
     "fabric-datagen": [
-      "dev.redgamer6427a.accomplice.AccompliceDataGenerator"
+      "dev.redgamer6427a.accomplice.datagen.AccompliceDataGenerator"
     ],
     "client": [
       "dev.redgamer6427a.accomplice.AccompliceClient"

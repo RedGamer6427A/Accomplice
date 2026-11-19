@@ -4,12 +4,20 @@
   "package": "dev.redgamer6427a.accomplice.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ClientPacketListenerMixin"
+    "ClientPacketListenerMixin",
+    "TextDisplayAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-  }
+  },
+  "client": [
+    "GuiGraphicsExtractorAccessor",
+    "HudMixin",
+    "MixinTextDisplayRenderer",
+    "PlayerTabOverlayMixin",
+    "TextDisplayAccessor"
+  ]
 }

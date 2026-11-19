@@ -2,6 +2,7 @@ package dev.redgamer6427a.accomplice.util;
 
 
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +11,8 @@ import java.util.Map;
 public class RoundDataManager {
 
     private final Map<String, RoundPlayer> players = new HashMap<>();
+    @Setter
+    private Map<Role, Integer> roleCounts = new HashMap<>();
 
     private static RoundDataManager current;
 
@@ -20,6 +23,21 @@ public class RoundDataManager {
     public static RoundDataManager getCurrent() {
         if (current == null) RoundDataManager.reset();
         return current;
+    }
+
+    public Map<Role, Integer> getRemaining() {
+
+        Map<Role, Integer> remaining = new HashMap<>(roleCounts);
+
+        for  (RoundPlayer pl : players.values()) {
+
+            if (!pl.getBodyStatus().isDead()) continue;
+
+
+            remaining.put(pl.getRole(), remaining.getOrDefault(pl.getRole(), 10000) - 1);
+
+        }
+return  remaining;
     }
 
     public void submitData(Map<String, RoundPlayer> roundPlayers) {

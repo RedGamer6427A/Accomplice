@@ -5,24 +5,32 @@ import dev.redgamer6427a.accomplice.util.SidebarTitle;
 import dev.redgamer6427a.accomplice.util.TabManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket;
-import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
-import net.minecraft.network.protocol.game.ClientboundTabListPacket;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.UUID;
+
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
+    @Shadow @Final private Map<UUID, PlayerInfo> playerInfoMap;
+
     @Inject(method = "handleTabListCustomisation", at = @At("TAIL"))
     private void onHeaderFooter(ClientboundTabListPacket packet, CallbackInfo ci) {
         TabManager.handleTabUpdate(packet.header());
+        Minecraft.getInstance().gui.hud.getTabList().setHeader(packet.header().getString().isEmpty() ? null : TabManager.edit());
+
     }
 
     @Inject(method = "handleAddObjective", at = @At("TAIL"))
@@ -59,9 +67,20 @@ public class ClientPacketListenerMixin {
             FeatureManager.getFeatures().forEach(feature -> {
                 feature.onActionBar(text);
             });
-        } catch (Exception e ){
-             e.printStackTrace();
+        } catch (Exception _){
+
         }
+    }
+
+    @Inject(method = "handlePlayerInfoRemove", at = @At("HEAD"))
+    private void onPlayerLeave(ClientboundPlayerInfoRemovePacket packet, CallbackInfo ci) {
+        new HashSet<>(packet.profileIds()).forEach(id -> {
+            if (playerInfoMap.get(id) == null) return;
+
+            FeatureManager.getFeatures().forEach(feature -> {
+                feature.onPlayerLeave(playerInfoMap.get(id).getProfile().name());
+            });
+        });
     }
 
 }

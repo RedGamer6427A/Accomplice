@@ -11,10 +11,12 @@ import lombok.Getter;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 public class Accomplice implements ModInitializer {
 
     public static final String MOD_ID = "accomplice";
+
     @Getter
     private static boolean enabled = false;
 
@@ -35,20 +37,37 @@ public class Accomplice implements ModInitializer {
         FeatureManager.registerFeature(new ChatColorFeature());
         FeatureManager.registerFeature(new TeleporterWaypointFeature());
         FeatureManager.registerFeature(new TNTWaypointFeature());
+        FeatureManager.registerFeature(new NameTagRoleFeature());
+        FeatureManager.registerFeature(new CustomTabFeature());
+        FeatureManager.registerFeature(new VotingMenuFeature());
+
 
         ChatFeatureHook.init();
         ConnectionFeatureHook.init();
         TablistFeatureHook.init();
         WorldFeatureHook.init();
+        SidebarFeatureHook.init();
+        TickFeatureHook.init();
 
+    }
 
+    private static void publishStateChange(GameState state) {
+
+        FeatureManager.getFeatures().forEach(feature -> {
+            feature.stateChange(Accomplice.state, state);
+        });
+
+        Accomplice.state = state;
     }
 
     public static void disable() {
         if (!enabled) return;
         Messages.displayInfoMessage("Disabled Accomplice");
         enabled = false;
-        state = GameState.INACTIVE;
+
+
+
+        publishStateChange(GameState.INACTIVE);
         TeleporterWaypointFeature.setTeleporterPos(null);
         RoundDataManager.reset();
 
@@ -82,12 +101,13 @@ public class Accomplice implements ModInitializer {
     }
 
     public static void stateWaiting() {
-        state = GameState.WAITING;
+        publishStateChange(GameState.WAITING);
         Messages.displayDebugMessage("Now in state WAITING");
+        RoundDataManager.reset();
     }
 
     public static void stateStarting() {
-        state = GameState.STARTING;
+        publishStateChange(GameState.STARTING);
         Messages.displayDebugMessage("Now in state STARTING");
         RoundDataManager.reset();
         TeleporterWaypointFeature.setTeleporterPos(null);
@@ -95,18 +115,19 @@ public class Accomplice implements ModInitializer {
     }
 
     public static void stateEnd() {
-        state = GameState.END;
+        publishStateChange(GameState.END);
         Messages.displayDebugMessage("Now in state END");
         TeleporterWaypointFeature.setTeleporterPos(null);
         TNTWaypointFeature.setTntPos(null);
-
-
     }
 
     public static void statePlaying() {
-        state = GameState.PLAYING;
+        publishStateChange(GameState.PLAYING);
         Messages.displayDebugMessage("Now in state PLAYING");
+    }
 
+    public static Identifier id(String path) {
+        return Identifier.tryBuild(MOD_ID, path);
     }
 
 }

@@ -29,7 +29,7 @@ public class WorldFeatureHook {
                 Direction face = hit.getDirection(); // clicked face
                 // your code
                 FeatureManager.getFeatures().forEach(feature -> {
-                    feature.onRightClickBlock(hand, pos, face);
+                    feature.onRightClickBlock(hand, pos, face, hit);
                 });
 
             }

@@ -1,0 +1,19 @@
+- replay integration
+- round info collector & aggregator
+- accomplice toggle feature integration
+- stats collector 
+- better voting menu
+- config
+- instant role set via title or chat
+- pregame/waiting tab list? or better tab list?
+- kill = undiscovered
+- fiend timer in sidebar
+- shop stats aggregator
+- setrole command
+- better spec menu + f to open
+- faster shop interactions
+- accusation scanner?
+- chat heads
+- switch over to @votemap
+- better response
+- sin sanc fix

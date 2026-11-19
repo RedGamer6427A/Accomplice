@@ -5,6 +5,7 @@ import dev.redgamer6427a.accomplice.feature.core.Feature;
 import dev.redgamer6427a.accomplice.util.*;
 import net.minecraft.network.chat.Component;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -90,8 +91,47 @@ public class DisplayParserFeature extends Feature {
 */
         RoundDataManager.getCurrent().submitData(data);
 
+        Map<Role, Pattern> patterns = new EnumMap<>(Role.class);
+
+        for (Role role : Role.values()) {
+            String color = Pattern.quote(role.getColor());
+            String name = properCase(role.name());
+
+            Pattern p = Pattern.compile(
+                    "<" + color + ">█<bold>\\p{Cf}*</bold></" + color + ">(\\d+) " + name + "s?",
+                    Pattern.CASE_INSENSITIVE
+            );
+            patterns.put(role, p);
+        }
+
+        Map<Role, Integer> counts = new EnumMap<>(Role.class);
+        for (var e : patterns.entrySet()) {
+            Matcher m = e.getValue().matcher(miniMessage);
+            if (m.find()) counts.put(e.getKey(), Integer.parseInt(m.group(1)));
+        }
+        RoundDataManager.getCurrent().setRoleCounts(counts);
+
 
     }
+
+    public static String properCase(String s) {
+        return Utilities.properCase(s);
+    }
+
+//    @Override
+//    public void onPlayerLeave(String name) {
+//
+//        if (!Accomplice.isEnabled() || !Accomplice.getState().equals(GameState.PLAYING)) return;
+//
+//        if (RoundDataManager.getCurrent().getPlayers().get(name) != null && RoundDataManager.getCurrent().getPlayers().get(name).getBodyStatus() == BodyStatus.ALIVE) {
+//            Messages.displayInfoMessage(name+ " left.");
+//            RoundDataManager.getCurrent().getPlayers().get(name).setBodyStatus(BodyStatus.UNDISCOVERED);
+//
+//        } else {
+//            Messages.displayDebugMessage(name+ " left. (irrelevant)");
+//        }
+//
+//    }
 
     @Override
     public void onActionBar(Component message) {

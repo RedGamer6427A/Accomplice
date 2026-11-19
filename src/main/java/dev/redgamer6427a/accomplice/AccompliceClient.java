@@ -1,11 +1,20 @@
 package dev.redgamer6427a.accomplice;
 
+import dev.redgamer6427a.accomplice.feature.core.FeatureManager;
+import dev.redgamer6427a.accomplice.feature.impl.CustomTabFeature;
+import dev.redgamer6427a.accomplice.feature.impl.VotingMenuFeature;
 import net.fabricmc.api.ClientModInitializer;
 
 public class AccompliceClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        FeatureManager.getFeatures().stream().filter(feature -> feature.getClass().equals(CustomTabFeature.class)).forEach(feature -> {
+           ((CustomTabFeature) feature).initHud();
+        });
 
+        FeatureManager.getFeatures().stream().filter(feature -> feature.getClass().equals(VotingMenuFeature.class)).forEach(feature -> {
+            ((VotingMenuFeature) feature).initHud();
+        });
     }
 }

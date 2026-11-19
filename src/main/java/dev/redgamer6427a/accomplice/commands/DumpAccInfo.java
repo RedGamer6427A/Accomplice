@@ -24,7 +24,7 @@ public class DumpAccInfo {
         return ClientCommands.literal("dumpaccinfo").executes(context -> {
 
             try {
-                Messages.displayInfoMessage("<gray>-- <#FF8A00>DUMP <gray>--");
+                Messages.displayInfoMessage("<gray><strikethrough>                  ");
                 Messages.displayInfoMessage("Enabled: "+(Accomplice.isEnabled() ? "<#93ff3e>true" : "<#ff4242>false"));
                 Messages.displayInfoMessage("State: <"+stateColors.get(Accomplice.getState())+">"+Accomplice.getState());
                 if (Accomplice.getState().equals(GameState.PLAYING) || Accomplice.getState().equals(GameState.END)) {
@@ -42,7 +42,12 @@ public class DumpAccInfo {
                     }
                     Messages.displayInfoMessage("");
                 }
-                Messages.displayInfoMessage("<gray>---------");
+                Messages.displayInfoMessage("<gray><strikethrough>                  ");
+
+                Accomplice.stateEnd();
+
+
+
                 return 1;
             } catch (Exception e) {
                 LoggerFactory.getLogger(Accomplice.MOD_ID).error("Something went wrong while dumping info.", e);

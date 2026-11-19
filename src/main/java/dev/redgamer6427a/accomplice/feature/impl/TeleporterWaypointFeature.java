@@ -63,10 +63,14 @@ public class TeleporterWaypointFeature extends Feature {
         if (!Accomplice.isEnabled() || p == null) return;
 
         BlockPos below = BlockPos.containing(p.x(), p.y() - 1.0E-4, p.z());
+        double x = below.getX();
+        double y = p.y();
+        double z = below.getZ();
+
 
         AABB top = new AABB(
-                below.getX(),     below.getY() + 1,          below.getZ(),
-                below.getX() + 1, below.getY() + 1 + OFFSET, below.getZ() + 1);
+                x,     y,          z,
+                x + 1, y+ OFFSET, z + 1);
 
         Gizmos.cuboid(top, GizmoStyle.strokeAndFill(DIM_STROKE, STROKE_WIDTH, DIM_FILL))
               .setAlwaysOnTop();

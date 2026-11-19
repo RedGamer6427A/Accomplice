@@ -1,5 +1,7 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
+import com.google.gson.JsonElement;
+import com.mojang.serialization.JsonOps;
 import dev.redgamer6427a.accomplice.commands.ToggleMinimessageView;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
 import dev.redgamer6427a.accomplice.util.Priority;
@@ -7,8 +9,10 @@ import net.kyori.adventure.platform.modcommon.MinecraftClientAudiences;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import org.slf4j.LoggerFactory;
 
 public class MiniMessageViewerFeature extends Feature {
     @Override
@@ -20,10 +24,16 @@ public class MiniMessageViewerFeature extends Feature {
             serialized = MiniMessage.miniMessage().serialize(MinecraftClientAudiences.of().asAdventure(message));
         } catch (Exception e) {
             try {
-                serialized = GsonComponentSerializer.gson()
-                                                    .serialize(MinecraftClientAudiences.of().asAdventure(message));
-            } catch (Exception ignored) {
 
+                JsonElement json = ComponentSerialization.CODEC
+                        .encodeStart(Minecraft.getInstance().level.registryAccess().createSerializationContext(JsonOps.INSTANCE), message)
+                        .getOrThrow();
+
+                serialized = json.toString();
+            } catch (Exception e1) {
+                LoggerFactory.getLogger("accomplice").error(
+                        "Failed to view chat message!", e1
+                );
             }
         }
 
@@ -31,11 +41,9 @@ public class MiniMessageViewerFeature extends Feature {
                                                              .color(NamedTextColor.GRAY)
                                                              .clickEvent(ClickEvent.copyToClipboard(serialized));
 
-        net.kyori.adventure.text.Component line = net.kyori.adventure.text.Component.empty()
-                                  .append(prefix)
-                                  .append(MinecraftClientAudiences.of().asAdventure(message));
 
-        return MinecraftClientAudiences.of().asNative(line);
+        return MinecraftClientAudiences.of().asNative(net.kyori.adventure.text.Component.empty()
+                                                                                        .append(prefix)).copy().append(message);
 
     }
 
