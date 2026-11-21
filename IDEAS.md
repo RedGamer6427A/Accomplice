@@ -17,7 +17,6 @@
 - chat mentions
 - /msg blocker (anti-ghost)
 - game review in voting menu
-    - Make all the code better!
 - Images instead of heads for voting
 - round review in voting menu / tab list
 - round list stats style but like logs
@@ -31,54 +30,6 @@
 ### DISCARDED
 - accusation scanner?
 
-### MAKE BETTAH
+### BEFORE RELEASE
+- document stuff
 
-Accomplice
-AccompliceClient
-AccompliceDataGenerator
-AccompliceEnglishLangProvider
-BodyStatus
-ChatColorFeature
-ChatFeatureHook
-ClientPacketListenerMixin
-ConnectionFeatureHook
-CustomTabFeature
-DisplayParserFeature
-DumpAccInfo
-DumpDisplay
-Feature
-FeatureManager
-GameState
-GuiGraphicsExtractorAccessor
-HeadHatState
-HeadPipelines
-HGradientRenderState
-HudMixin
-IsoHeads
-MapData
-Messages
-MiniMessageViewerFeature
-MiniUtil
-MixinTextDisplayRenderer
-NameTagRoleFeature
-PlayerTabOverlayMixin
-Priority
-Role
-RoundDataManager
-RoundPlayer
-SidebarFeatureHook
-SidebarTitle
-StateManagerFeature
-TablistFeatureHook
-TabManager
-Team
-TeleporterWaypointFeature
-TextDisplayAccessor
-TickFeatureHook
-TNTWaypointFeature
-ToggleDebug
-ToggleMinimessageView
-Utilities
-VotingMenuFeature
-VotingScreen
-WorldFeatureHook

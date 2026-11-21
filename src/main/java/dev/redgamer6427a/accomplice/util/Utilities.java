@@ -10,13 +10,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.joml.Matrix3x2f;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
@@ -27,11 +25,23 @@ public class Utilities {
             {16, 8, 48, 8}   // side
     };
 
+
+    /**
+     * Capitalizes the first letter of the given string.
+     * @param s the given string
+     * @return the string with the first letter capitalized.
+     */
     public static String properCase(String s) {
         if (s == null || s.isEmpty()) return s;
         return s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
     }
 
+    /**
+     * A utility method for getting the length of the longest name out of a set of players with a specified font.
+     * @param font the specified font.
+     * @param players the set of players.
+     * @return the length of the longest name.
+     */
     public static int getMaxNameWidth(Font font, List<RoundPlayer> players) {
         int widest = 0;
         for (RoundPlayer p : players)
@@ -42,6 +52,13 @@ public class Utilities {
         return widest;
     }
 
+    /**
+     * A utility method for getting the length of the longest string out of a set of maps and an initial value with a specified font.
+     * @param font the specified font.
+     * @param maps the set of maps.
+     * @param init the initial value.
+     * @return the length of the longest possible map name or author or the initial value.
+     */
     public static int getMaxMapTextWidth(Font font, List<MapData> maps, int init) {
         int widest = init;
         for (MapData map : maps) {
@@ -52,6 +69,12 @@ public class Utilities {
         return widest;
     }
 
+    /**
+     * Parameterizes a string with {}. Mostly used for readability.
+     * @param main the string with {}.
+     * @param oList the objects to put in.
+     * @return the filled in string.
+     */
     public static String parameterize(String main, List<Object> oList) {
 
         String out = main;
@@ -71,12 +94,19 @@ public class Utilities {
         return out;
     }
 
+    /**
+     * Parameterizes a string with {}. Mostly used for readability.
+     * @param main the string with {}.
+     * @param oList the objects to put in.
+     * @return the filled in string.
+     */
     public static String parameterize(String main, Object... oList) {
         return parameterize(main, Arrays.asList(oList));
     }
 
 
-        /**
+    /**
+     * Adjusts a color by saturation, brightness or opacity.
      * @param color      ARGB color
      * @param desaturate 0.0 = unchanged, 1.0 = fully gray
      * @param darken     0.0 = unchanged, 1.0 = black
@@ -103,10 +133,13 @@ public class Utilities {
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
-    private static int clamp(int v) {
-        return Math.clamp(v, 0, 255);
-    }
-
+    /**
+     * Lerps a color from 0.0 to 1.0.
+     * @param from the color to lerp from
+     * @param to the color to lerp to
+     * @param t the amount to lerp color 1 to color 2.
+     * @return the lerped color.
+     */
     public static int lerpColor(int from, int to, float t) {
         t = Math.clamp(t, 0f, 1f);
 
@@ -117,43 +150,32 @@ public class Utilities {
         return (r << 16) | (g << 8) | b;
     }
 
-    public static void fillGradientHorizontal(GuiGraphicsExtractor g, int x1, int y1, int x2, int y2, int colorFrom,
+    /**
+     * Fills a horizontal gradient instead of a mojank vertical gradient.
+     * @param g the graphics extractor to use.
+     * @param x0 the first x
+     * @param y0 the first y
+     * @param x1 the second x
+     * @param y1 the second y
+     * @param colorFrom the first color of the gradient
+     * @param colorTo the second color of the gradient
+     */
+    public static void fillGradientHorizontal(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int colorFrom,
                                               int colorTo) {
         ((GuiGraphicsExtractorAccessor) g).getGuiRenderState()
                                           .addGuiElement(
                                                   HGradientRenderState.create(
-                                                          new Matrix3x2f(g.pose()), x1, y1, x2, y2, colorFrom, colorTo,
+                                                          new Matrix3x2f(g.pose()), x0, y0, x1, y1, colorFrom, colorTo,
                                                           g.scissorStack.peek()
                                                   ));
     }
 
-    public static void desaturate(GuiGraphicsExtractor graphics,
-                                  int x0, int y0, int x1, int y1, float amount) {
-        int alpha = Math.round(Math.clamp(amount, 0f, 1f) * 255f);
-        if (alpha == 0) return;
-
-        graphics.nextStratum();
-        graphics.fill(x0, y0, x1, y1, (alpha << 24) | 0x808080);
-    }
-
-    public static int[] getHeadPixels(PlayerSkin skin) {
-        TextureManager tm = Minecraft.getInstance().getTextureManager();
-        AbstractTexture tex = tm.getTexture(skin.body().id());
-
-        if (!(tex instanceof DynamicTexture dyn)) return null;
-        NativeImage img = dyn.getPixels();
-
-        int[] out = new int[64];
-        for (int y = 0; y < 8; y++) {
-            for (int x = 0; x < 8; x++) {
-                int base = img.getPixel(8 + x, 8 + y);
-                int hat = img.getPixel(40 + x, 8 + y);
-                out[y * 8 + x] = blend(base, hat);
-            }
-        }
-        return out;
-    }
-
+    /**
+     * Blends two colors.
+     * @param base the base color.
+     * @param over the color to blend it with.
+     * @return the blend of the two colors.
+     */
     private static int blend(int base, int over) {
         int a = (over >>> 24) & 0xFF;
         if (a == 0) return base;
@@ -165,6 +187,11 @@ public class Utilities {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
+    /**
+     * Gets the average color of a head from a NativeImage.
+     * @param img the NativeImage to use.
+     * @return the average color of the head.
+     */
     public static int headColor(NativeImage img) {
         long r = 0, g = 0, b = 0;
         int n = 0;
@@ -183,23 +210,11 @@ public class Utilities {
         return 0xFF000000 | ((int) (r / n) << 16) | ((int) (g / n) << 8) | (int) (b / n);
     }
 
-    public static int skinHeadColor(PlayerSkin skin) {
-        Minecraft mc = Minecraft.getInstance();
-        ClientAsset.Texture body = skin.body();
-
-        AbstractTexture tex = mc.getTextureManager().getTexture(body.id());
-        if (tex instanceof DynamicTexture dyn) {
-            return headColor(dyn.getPixels());
-        }
-        try (InputStream in = mc.getResourceManager()
-                                .getResourceOrThrow(body.texturePath())
-                                .open(); NativeImage img = NativeImage.read(in)) {
-            return headColor(img);
-        } catch (IOException e) {
-            return 0xFFFFFFFF;
-        }
-    }
-
+    /**
+     * Gets the average color of a head from a ResolvableProfile.
+     * @param profile the ResolvableProfile to use.
+     * @return the average color of the head.
+     */
     public static int skinHeadColor(ResolvableProfile profile) {
         Minecraft mc = Minecraft.getInstance();
         PlayerSkin skin = mc.playerSkinRenderCache().getOrDefault(profile).playerSkin();
@@ -218,11 +233,24 @@ public class Utilities {
         }
     }
 
+    /**
+     * Converts an argb integer value to a rgb string.
+     * @param argb the input argb integer.
+     * @return the output rgb string.
+     */
     public static String toRgbHex(int argb) {
         return String.format("%06x", argb & 0xFFFFFF);
     }
 
 
+    /**
+     * Shifts a value in HSV.
+     * @param hex the hex input, as a string.
+     * @param dh change of hue
+     * @param ds change of saturation
+     * @param dv change of brightness
+     * @return the shifted string.
+     */
     public static String shiftHsv(String hex, double dh, double ds, double dv) {
         int rgb = Integer.parseInt(hex.startsWith("#") ? hex.substring(1) : hex, 16);
         double r = ((rgb >> 16) & 0xFF) / 255.0;

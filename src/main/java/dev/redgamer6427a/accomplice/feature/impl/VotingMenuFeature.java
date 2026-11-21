@@ -88,7 +88,7 @@ public class VotingMenuFeature extends Feature {
             isVoting = false;
             Messages.displayDebugMessage("Voting Menu Disabled");
         } else if (!isVoting && newState == GameState.END) {
-            enable();
+//            enable();
             isVoting = true;
             Messages.displayDebugMessage("Voting Menu Enabled");
         }

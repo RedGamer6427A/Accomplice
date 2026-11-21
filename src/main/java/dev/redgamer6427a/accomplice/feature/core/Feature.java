@@ -1,6 +1,7 @@
 package dev.redgamer6427a.accomplice.feature.core;
 
 import dev.redgamer6427a.accomplice.Accomplice;
+import dev.redgamer6427a.accomplice.config.AccompliceConfig;
 import dev.redgamer6427a.accomplice.model.GameState;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.core.BlockPos;
@@ -66,6 +67,8 @@ public class Feature {
         if (alwaysOn()) return true;
         return (enabledIn().contains(Accomplice.getState()) || enabledIn().isEmpty()) && Accomplice.isEnabled();
     }
+
+    public void makeConfigOptions(AccompliceConfig config) {}
 
 
 }

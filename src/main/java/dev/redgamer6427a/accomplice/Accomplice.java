@@ -1,5 +1,6 @@
 package dev.redgamer6427a.accomplice;
 
+import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.redgamer6427a.accomplice.commands.*;
 import dev.redgamer6427a.accomplice.feature.core.*;
 import dev.redgamer6427a.accomplice.feature.impl.*;
@@ -23,6 +24,9 @@ public class Accomplice implements ModInitializer {
 
     @Getter
     private static GameState state = GameState.INACTIVE;
+
+    @Getter
+    private static YetAnotherConfigLib config;
 
     private static void publishStateChange(GameState state) {
         FeatureManager.getFeatures().forEach(feature -> {
@@ -116,12 +120,15 @@ public class Accomplice implements ModInitializer {
         FeatureManager.registerFeature(new CustomTabFeature());
         FeatureManager.registerFeature(new VotingMenuFeature());
 
+
         ChatFeatureHook.init();
         ConnectionFeatureHook.init();
         TablistFeatureHook.init();
         WorldFeatureHook.init();
         SidebarFeatureHook.init();
         TickFeatureHook.init();
+
+     //   config = ConfigMaker.make();
 
     }
 

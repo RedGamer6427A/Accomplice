@@ -41,6 +41,16 @@ repositories {
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
     maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
+    maven {
+        name 'Xander Maven'
+        url 'https://maven.isxander.dev/releases'
+    }
+    repositories {
+        maven {
+            name = "Terraformers"
+            url = "https://maven.terraformersmc.com/"
+        }
+    }
 }
 
 dependencies {
@@ -56,6 +66,8 @@ dependencies {
     implementation "com.google.code.gson:gson:2.13.1"
     include(implementation('net.kyori:adventure-platform-fabric:7.2.0'))
     implementation 'net.kyori:adventure-text-minimessage:5.2.0'
+    implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+    implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
 }
 
 processResources {
