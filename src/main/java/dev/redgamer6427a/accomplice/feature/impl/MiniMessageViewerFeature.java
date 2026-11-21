@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import dev.redgamer6427a.accomplice.commands.ToggleMinimessageView;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.util.Priority;
+import dev.redgamer6427a.accomplice.feature.core.Priority;
 import net.kyori.adventure.platform.modcommon.MinecraftClientAudiences;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -18,7 +18,9 @@ public class MiniMessageViewerFeature extends Feature {
     @Override
     public Component onEditChat(Component message) {
 
-        if (!ToggleMinimessageView.isEnabled) return message;
+
+
+        if (!ToggleMinimessageView.isEnabled || Minecraft.getInstance().level == null) return message;
         String serialized = "Could not serialize";
         try {
             serialized = MiniMessage.miniMessage().serialize(MinecraftClientAudiences.of().asAdventure(message));

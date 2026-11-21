@@ -9,9 +9,10 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 public class ToggleMinimessageView {
 
     public static boolean isEnabled = false;
+    @SuppressWarnings("SpellCheckingInspection")
 
     public static LiteralArgumentBuilder<FabricClientCommandSource> command(){
-        return ClientCommands.literal("toggleminiview").executes(context -> {
+        return ClientCommands.literal("toggleminiviewer").executes(context -> {
             isEnabled = !isEnabled;
             Messages.displayInfoMessage((isEnabled ? "<#93ff3e>Enabled" : "<#ff4242>Disabled") + " <reset>the minimessage viewer.");
             return 1;

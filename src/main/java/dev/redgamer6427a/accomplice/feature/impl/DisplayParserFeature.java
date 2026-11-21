@@ -1,7 +1,10 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
-import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
+import dev.redgamer6427a.accomplice.manager.RoundDataManager;
+import dev.redgamer6427a.accomplice.model.BodyStatus;
+import dev.redgamer6427a.accomplice.model.Role;
+import dev.redgamer6427a.accomplice.model.RoundPlayer;
 import dev.redgamer6427a.accomplice.util.*;
 import net.minecraft.network.chat.Component;
 
@@ -14,22 +17,16 @@ import java.util.regex.Pattern;
 
 public class DisplayParserFeature extends Feature {
 
-    private static final String COLOR_UNKNOWN = "#CCCCCC";
-
     private static final Pattern UNDISCOVERED = Pattern.compile("<!shadow><gray>☠<bold></bold></gray></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
     private static final Pattern FOUND = Pattern.compile("<!shadow><dark_red>☠<bold></bold></dark_red></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
     private static final Pattern ALIVE = Pattern.compile("<bold></bold><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
-    private static final Pattern DOCTOR_HEAL = Pattern.compile("<red>❤</red> Healed by <yellow>([^<\\s]+)</yellow>!");
+    private static final Pattern DOCTOR_HEAL_ACTIONBAR = Pattern.compile("<red>❤</red> Healed by <yellow>([^<\\s]+)</yellow>!");
 
     @Override
     public void onTabListUpdate(Component component) {
 
-        if (!Accomplice.isEnabled()) return;
         String miniMessage = MiniUtil.toMini(component);
         miniMessage = miniMessage.replace("\u200C", "");
-
-
-
 
         Matcher matcherUndiscovered = UNDISCOVERED.matcher(miniMessage);
         Matcher matcherFound = FOUND.matcher(miniMessage);
@@ -84,11 +81,7 @@ public class DisplayParserFeature extends Feature {
             data.put(name, new RoundPlayer(name, null, BodyStatus.ALIVE));
 
         }
-/*
-        for (RoundPlayer p : data.values()) {
-            Messages.displayDebugMessage("| "+p.getName()+" is a(n) <"+p.getBodyStatus().getColor()+">" +p.getBodyStatus() + " <"+(p.getRole() == null ? "#CCCCCC" : p.getRole().getColor())+">"+ (p.getRole() == null ? "UNKNOWN" : p.getRole()));
-        }
-*/
+
         RoundDataManager.getCurrent().submitData(data);
 
         Map<Role, Pattern> patterns = new EnumMap<>(Role.class);
@@ -118,26 +111,10 @@ public class DisplayParserFeature extends Feature {
         return Utilities.properCase(s);
     }
 
-//    @Override
-//    public void onPlayerLeave(String name) {
-//
-//        if (!Accomplice.isEnabled() || !Accomplice.getState().equals(GameState.PLAYING)) return;
-//
-//        if (RoundDataManager.getCurrent().getPlayers().get(name) != null && RoundDataManager.getCurrent().getPlayers().get(name).getBodyStatus() == BodyStatus.ALIVE) {
-//            Messages.displayInfoMessage(name+ " left.");
-//            RoundDataManager.getCurrent().getPlayers().get(name).setBodyStatus(BodyStatus.UNDISCOVERED);
-//
-//        } else {
-//            Messages.displayDebugMessage(name+ " left. (irrelevant)");
-//        }
-//
-//    }
-
     @Override
     public void onActionBar(Component message) {
-        if (!Accomplice.isEnabled()) return;
 
-        Matcher m = DOCTOR_HEAL.matcher(MiniUtil.toMini(message));
+        Matcher m = DOCTOR_HEAL_ACTIONBAR.matcher(MiniUtil.toMini(message));
         if (m.lookingAt()) {
             String name = m.group(1);
             RoundDataManager.getCurrent().submitData(Map.of(name, new RoundPlayer(name, Role.DOCTOR, BodyStatus.ALIVE)));

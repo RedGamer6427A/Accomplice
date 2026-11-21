@@ -1,4 +1,4 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.rendering;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -60,7 +60,7 @@ public final class IsoHeads {
     private static int color(int amt, int bright) {
         return (0xFF << 24) | (amt << 16) | (bright << 8);
     }
-
+    private static final int HAT_DU = 32;
     private static void face(GuiGraphicsExtractor g, Identifier skin, Matrix3x2f m,
                              float cx, float cy, int u, int v, int color) {
         var pose = g.pose();
@@ -68,6 +68,7 @@ public final class IsoHeads {
         pose.translate(cx, cy);
         pose.mul(m);
         g.blit(HeadPipelines.DESATURATE, skin, 0, 0, (float) u, (float) v, 8, 8, 8, 8, 64, 64, color);
+        g.blit(HeadPipelines.DESATURATE, skin, 0, 0, (float) (u + HAT_DU), (float) v, 8, 8, 8, 8, 64, 64, color);
         pose.popMatrix();
     }
 

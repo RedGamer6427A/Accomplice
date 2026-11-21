@@ -9,44 +9,38 @@ import org.slf4j.LoggerFactory;
 
 public class Messages {
     public static void displayInfoMessage(String message) {
-        if (Minecraft.getInstance().player == null) return;
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> {
-            Minecraft.getInstance().player.sendSystemMessage(MinecraftClientAudiences.of()
-                                                                                     .asNative(MiniMessage.miniMessage()
-                                                                                                          .deserialize(
-                                                                                                                  "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <white>" + message)));
-        });
+        if (mc.player == null) return;
+        
+        mc.execute(() -> mc.player.sendSystemMessage(MinecraftClientAudiences.of()
+                                                                                              .asNative(MiniMessage.miniMessage()
+                                                                                                      .deserialize(
+                                                                                                              "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <white>" + message))));
     }
 
     public static void displayErrorMessage(String message) {
-        if (Minecraft.getInstance().player == null) return;
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> {
-            Minecraft.getInstance().player.sendSystemMessage(MinecraftClientAudiences.of()
-                                                                                     .asNative(MiniMessage.miniMessage()
-                                                                                                          .deserialize(
-                                                                                                                  "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <#ff4242>" + message)));
-        });
+        if (mc.player == null) return;
+        mc.execute(() -> mc.player.sendSystemMessage(MinecraftClientAudiences.of()
+                                                                                              .asNative(MiniMessage.miniMessage()
+                                                                                                      .deserialize(
+                                                                                                              "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <#ff4242>" + message))));
     }
 
     public static void displayDebugMessage(String message) {
         if (!ToggleDebug.isDebugging) return;
 
-        LoggerFactory.getLogger(Accomplice.MOD_ID).info("[DEBUG] " + message);
-
-        if (Minecraft.getInstance().player == null) {
-            return;
-        }
+        LoggerFactory.getLogger(Accomplice.MOD_ID).info("[DEBUG] {}", message);
         Minecraft mc = Minecraft.getInstance();
 
-        mc.execute(() -> {
+        if (mc.player == null) {
+            return;
+        }
 
-            Minecraft.getInstance().player.sendSystemMessage(MinecraftClientAudiences.of()
-                                                                                     .asNative(MiniMessage.miniMessage()
-                                                                                                          .deserialize(
-                                                                                                                  "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <yellow>[DEBUG]<reset> " + message)));
-        });
+        mc.execute(() -> mc.player.sendSystemMessage(MinecraftClientAudiences.of()
+                                                                                              .asNative(MiniMessage.miniMessage()
+                                                                                                      .deserialize(
+                                                                                                              "<hover:show_text:'This message was sent by Accomplice.'><font:accomplice:icons>\uEC3A</font></hover> <yellow>[DEBUG]<reset> " + message))));
     }
 
 

@@ -2,6 +2,9 @@ package dev.redgamer6427a.accomplice.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.redgamer6427a.accomplice.mixin.GuiGraphicsExtractorAccessor;
+import dev.redgamer6427a.accomplice.model.MapData;
+import dev.redgamer6427a.accomplice.model.RoundPlayer;
+import dev.redgamer6427a.accomplice.rendering.HGradientRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,6 +18,7 @@ import org.joml.Matrix3x2f;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.List;
 
 public class Utilities {
@@ -41,14 +45,38 @@ public class Utilities {
     public static int getMaxMapTextWidth(Font font, List<MapData> maps, int init) {
         int widest = init;
         for (MapData map : maps) {
-            widest = Math.max(widest, font.width(MiniUtil.fromMini(map.name())));
+            widest = Math.max(widest, font.width(MiniUtil.fromMini("⏵ " + map.name())));
             widest = Math.max(widest, font.width(MiniUtil.fromMini("by " + map.author())));
         }
 
         return widest;
     }
 
-    /**
+    public static String parameterize(String main, List<Object> oList) {
+
+        String out = main;
+        for (Object o : oList) {
+            String oS;
+            if (o instanceof String) {
+                oS = (String) o;
+            } else {
+                if (o == null) oS = "null";
+                else oS = o.toString();
+
+            }
+            out = out.replaceFirst("\\{}", oS);
+
+        }
+
+        return out;
+    }
+
+    public static String parameterize(String main, Object... oList) {
+        return parameterize(main, Arrays.asList(oList));
+    }
+
+
+        /**
      * @param color      ARGB color
      * @param desaturate 0.0 = unchanged, 1.0 = fully gray
      * @param darken     0.0 = unchanged, 1.0 = black
@@ -195,6 +223,71 @@ public class Utilities {
     }
 
 
+    public static String shiftHsv(String hex, double dh, double ds, double dv) {
+        int rgb = Integer.parseInt(hex.startsWith("#") ? hex.substring(1) : hex, 16);
+        double r = ((rgb >> 16) & 0xFF) / 255.0;
+        double g = ((rgb >> 8) & 0xFF) / 255.0;
+        double b = (rgb & 0xFF) / 255.0;
+
+        double max = Math.max(r, Math.max(g, b));
+        double min = Math.min(r, Math.min(g, b));
+        double d = max - min;
+
+        double h;
+        if (d == 0) h = 0;
+        else if (max == r) h = 60 * (((g - b) / d) % 6);
+        else if (max == g) h = 60 * ((b - r) / d + 2);
+        else h = 60 * ((r - g) / d + 4);
+        if (h < 0) h += 360;
+        double s = max == 0 ? 0 : d / max;
+        double v = max;
+
+        h = ((h + dh) % 360 + 360) % 360;
+        s = Math.clamp(s + ds, 0, 1);
+        v = Math.clamp(v + dv, 0, 1);
+
+        double c = v * s;
+        double x = c * (1 - Math.abs((h / 60) % 2 - 1));
+        double m = v - c;
+        double r1, g1, b1;
+        switch ((int) (h / 60)) {
+            case 0:
+                r1 = c;
+                g1 = x;
+                b1 = 0;
+                break;
+            case 1:
+                r1 = x;
+                g1 = c;
+                b1 = 0;
+                break;
+            case 2:
+                r1 = 0;
+                g1 = c;
+                b1 = x;
+                break;
+            case 3:
+                r1 = 0;
+                g1 = x;
+                b1 = c;
+                break;
+            case 4:
+                r1 = x;
+                g1 = 0;
+                b1 = c;
+                break;
+            default:
+                r1 = c;
+                g1 = 0;
+                b1 = x;
+                break;
+        }
+
+        return String.format(
+                "#%02X%02X%02X", Math.round((r1 + m) * 255), Math.round((g1 + m) * 255),
+                Math.round((b1 + m) * 255)
+        );
+    }
 }
 
 

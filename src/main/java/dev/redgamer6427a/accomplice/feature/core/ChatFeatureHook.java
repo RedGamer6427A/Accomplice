@@ -1,14 +1,16 @@
 package dev.redgamer6427a.accomplice.feature.core;
 
+import dev.redgamer6427a.accomplice.manager.FeatureManager;
+import lombok.extern.slf4j.Slf4j;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.minecraft.network.chat.Component;
-import org.slf4j.LoggerFactory;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
+@Slf4j
 public class ChatFeatureHook {
 
     public static void init() {
@@ -18,7 +20,7 @@ public class ChatFeatureHook {
 
             try {
                 if (!overlay) {
-                    FeatureManager.getFeatures().forEach(feature -> {
+                    FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> {
                         try {
                             feature.onReceiveChat(message);
                         } catch (Exception _) {
@@ -34,12 +36,13 @@ public class ChatFeatureHook {
                 if (!overlay) {
                     FeatureManager.getFeatures()
                                   .stream()
+                                  .filter(Feature::shouldRun)
                                   .sorted(Comparator.comparing(feature -> feature.getChatEditPriority().getNumber()))
                                   .forEach(feature -> {
                                       try {
                                           currentMessage.set(feature.onEditChat(currentMessage.get()));
                                       } catch (Exception e) {
-                                          LoggerFactory.getLogger("accomplice").error(
+                                          log.error(
                                                   "Failed to edit chat message! ({})",
                                                   feature.getClass().getSimpleName(), e
                                           );
@@ -48,18 +51,17 @@ public class ChatFeatureHook {
                 }
                 return currentMessage.get();
             } catch (Exception e) {
-                LoggerFactory.getLogger("accomplice").error("Failed to edit chat message!", e);
+                
+                log.error("Failed to edit chat message!", e);
                 return message;
             }
 
 
         });
 
-        ClientSendMessageEvents.COMMAND.register(command -> {
-            FeatureManager.getFeatures().forEach(feature -> {
-                feature.onSendCommand(command);
-            });
-        });
+        ClientSendMessageEvents.COMMAND.register(command -> FeatureManager.getFeatures().forEach(feature -> {
+            feature.onSendCommand(command);
+        }));
 
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
 
@@ -68,6 +70,7 @@ public class ChatFeatureHook {
                 if (!overlay) {
                     FeatureManager.getFeatures()
                                   .stream()
+                                  .filter(Feature::shouldRun)
                                   .sorted(Comparator.comparing(feature -> feature.getChatEditPriority().getNumber()))
                                   .forEach(feature -> {
                                       try {
@@ -79,7 +82,7 @@ public class ChatFeatureHook {
                                           }
 
                                       } catch (Exception e) {
-                                          LoggerFactory.getLogger("accomplice").error(
+                                          log.error(
                                                   "Failed to veto chat message! ({})",
                                                   feature.getClass().getSimpleName(), e
                                           );
@@ -87,14 +90,18 @@ public class ChatFeatureHook {
                                   });
                     if (veto.get()) {
                         try {
-                            FeatureManager.getFeatures().forEach(feature -> {
+                            FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> {
                                 try {
                                     feature.onReceiveChat(message);
-                                } catch (Exception _) {
+                                } catch (Exception e) {
+                                    log.error(
+                                            "Caught an exception while vetoing by {}",
+                                            feature.getClass().getSimpleName(), e
+                                    );
                                 }
                             });
-                        } catch (Exception _) {
-
+                        } catch (Exception e) {
+                            log.error("Caught an exception while vetoing by ", e);
                         }
                     }
 
@@ -103,7 +110,7 @@ public class ChatFeatureHook {
 
                 return !veto.get();
             } catch (Exception e) {
-                LoggerFactory.getLogger("accomplice").error("Failed to veto chat message!", e);
+                log.error("Failed to veto chat message!", e);
                 return false;
             }
 

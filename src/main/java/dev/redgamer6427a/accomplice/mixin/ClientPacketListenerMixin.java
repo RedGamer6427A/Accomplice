@@ -1,8 +1,9 @@
 package dev.redgamer6427a.accomplice.mixin;
 
-import dev.redgamer6427a.accomplice.feature.core.FeatureManager;
-import dev.redgamer6427a.accomplice.util.SidebarTitle;
-import dev.redgamer6427a.accomplice.util.TabManager;
+import dev.redgamer6427a.accomplice.feature.core.Feature;
+import dev.redgamer6427a.accomplice.manager.FeatureManager;
+import dev.redgamer6427a.accomplice.manager.SidebarTitle;
+import dev.redgamer6427a.accomplice.manager.TabManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -64,9 +65,7 @@ public class ClientPacketListenerMixin {
             next = !next;
             if (!next) return;
 
-            FeatureManager.getFeatures().forEach(feature -> {
-                feature.onActionBar(text);
-            });
+            FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> feature.onActionBar(text));
         } catch (Exception _){
 
         }
@@ -77,9 +76,7 @@ public class ClientPacketListenerMixin {
         new HashSet<>(packet.profileIds()).forEach(id -> {
             if (playerInfoMap.get(id) == null) return;
 
-            FeatureManager.getFeatures().forEach(feature -> {
-                feature.onPlayerLeave(playerInfoMap.get(id).getProfile().name());
-            });
+            FeatureManager.getFeatures().forEach(feature -> feature.onPlayerLeave(playerInfoMap.get(id).getProfile().name()));
         });
     }
 

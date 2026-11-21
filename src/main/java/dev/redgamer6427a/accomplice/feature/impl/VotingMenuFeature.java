@@ -4,8 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
 import dev.redgamer6427a.accomplice.screen.VotingScreen;
-import dev.redgamer6427a.accomplice.util.GameState;
-import dev.redgamer6427a.accomplice.util.MapData;
+import dev.redgamer6427a.accomplice.model.GameState;
+import dev.redgamer6427a.accomplice.model.MapData;
 import dev.redgamer6427a.accomplice.util.Messages;
 import lombok.Getter;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -21,6 +21,7 @@ import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -97,10 +98,15 @@ public class VotingMenuFeature extends Feature {
     private static List<MapData> data = new ArrayList<>();
 
     @Override
+    protected Set<GameState> enabledIn() {
+        return Set.of(GameState.END);
+    }
+
+    @Override
     public void tick(long ticks) {
 
 
-        if (Minecraft.getInstance().player == null || Accomplice.getState() != GameState.END) return;
+        if (Minecraft.getInstance().player == null ) return;
 
         List<ItemStack> items = Minecraft.getInstance().player.inventoryMenu.getItems();
 //        System.out.println("-- SPAMMY --");
@@ -150,6 +156,9 @@ public class VotingMenuFeature extends Feature {
 
         itemStack = itemStack.copy();
         boolean selected = itemStack.getDamageValue() > 0;
+
+        if (itemStack.getCustomName() == null) return null;
+
         String name = itemStack.getCustomName().getString();
         ResolvableProfile skin = itemStack.get(DataComponents.PROFILE);
         String author = lore.get(0).getString().replaceFirst("└ By: ", "");
@@ -159,9 +168,7 @@ public class VotingMenuFeature extends Feature {
         boolean mapToken = lore.get(2).getString().equals("⧈ This map was selected");
 
 
-        MapData mapData = new MapData(name, skin, mapToken, selected, author, voteCount, slot);
-
-        return mapData;
+        return new MapData(name, skin, mapToken, selected, author, voteCount, slot);
 
     }
 

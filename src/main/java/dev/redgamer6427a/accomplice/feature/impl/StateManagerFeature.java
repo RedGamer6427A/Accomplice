@@ -2,7 +2,7 @@ package dev.redgamer6427a.accomplice.feature.impl;
 
 import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.util.GameState;
+import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.util.MiniUtil;
 import net.kyori.adventure.platform.modcommon.MinecraftClientAudiences;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class StateManagerFeature extends Feature {
+    @SuppressWarnings("SpellCheckingInspection")
     @Override
     public void onReceiveChat(Component message) {
 
@@ -43,6 +44,11 @@ public class StateManagerFeature extends Feature {
     }
 
     @Override
+    protected boolean alwaysOn() {
+        return true;
+    }
+
+    @Override
     public void onDisconnect() {
         Accomplice.disable();
     }
@@ -52,6 +58,10 @@ public class StateManagerFeature extends Feature {
         if (component != null && component.getString().equals("Waiting")) {
             if (!Accomplice.getState().equals(GameState.WAITING)) {
                 Accomplice.stateWaiting();
+            }
+        } else if (component != null && component.getString().endsWith("!")) {
+            if (!Accomplice.getState().equals(GameState.END)) {
+                Accomplice.stateEnd();
             }
         }
 

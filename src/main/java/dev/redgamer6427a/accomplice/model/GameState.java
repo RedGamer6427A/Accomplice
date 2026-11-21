@@ -1,4 +1,4 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.model;
 
 public enum GameState {
 

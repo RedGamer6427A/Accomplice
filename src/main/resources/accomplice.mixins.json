@@ -18,7 +18,6 @@
     "HudMixin",
     "MixinTextDisplayRenderer",
     "PlayerTabOverlayMixin",
-    "SkullModelMixin",
     "TextDisplayAccessor"
   ]
 }

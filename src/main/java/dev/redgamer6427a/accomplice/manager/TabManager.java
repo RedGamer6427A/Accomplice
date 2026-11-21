@@ -1,6 +1,5 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.manager;
 
-import dev.redgamer6427a.accomplice.feature.core.FeatureManager;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -28,9 +27,7 @@ public class TabManager {
     public static Component edit() {
 
         AtomicReference<Component> edit = new AtomicReference<>();
-        FeatureManager.getFeatures().forEach(feature -> {
-            edit.set(feature.onEditTabList(current));
-        });
+        FeatureManager.getFeatures().forEach(feature -> edit.set(feature.onEditTabList(current)));
 
         return edit.get();
     }

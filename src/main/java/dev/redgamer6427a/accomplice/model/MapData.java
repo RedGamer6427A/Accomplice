@@ -1,5 +1,6 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.model;
 
+import lombok.Getter;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import java.util.Objects;
@@ -7,10 +8,11 @@ import java.util.Objects;
 public final class MapData {
     private final String name;
     private final ResolvableProfile icon;
+    @Getter
     private final boolean isMapToken;
-    public boolean selected;
+    public final boolean selected;
     private final String author;
-    public int voteCount;
+    public final int voteCount;
     private final int slot;
 
     public MapData(String name, ResolvableProfile icon, boolean isMapToken, boolean selected, String author, int voteCount,
@@ -30,10 +32,6 @@ public final class MapData {
 
     public ResolvableProfile icon() {
         return icon;
-    }
-
-    public boolean isMapToken() {
-        return isMapToken;
     }
 
     public boolean selected() {

@@ -8,9 +8,9 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 public class ToggleDebug {
 
     public static boolean isDebugging = false;
-
+    @SuppressWarnings("SpellCheckingInspection")
     public static LiteralArgumentBuilder<FabricClientCommandSource> command(){
-        return ClientCommands.literal("toggleaccdebug").executes(context -> {
+        return ClientCommands.literal("toggledebug").executes(context -> {
             isDebugging = !isDebugging;
             Messages.displayInfoMessage((isDebugging ? "<#93ff3e>Enabled" : "<#ff4242>Disabled") + " <reset>the debugger.");
             return 1;

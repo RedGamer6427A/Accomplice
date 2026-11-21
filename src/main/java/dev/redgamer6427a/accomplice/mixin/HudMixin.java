@@ -1,7 +1,7 @@
 package dev.redgamer6427a.accomplice.mixin;
 
 import dev.redgamer6427a.accomplice.Accomplice;
-import dev.redgamer6427a.accomplice.util.GameState;
+import dev.redgamer6427a.accomplice.model.GameState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;

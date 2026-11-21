@@ -4,7 +4,13 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.util.*;
+import dev.redgamer6427a.accomplice.manager.RoundDataManager;
+import dev.redgamer6427a.accomplice.model.GameState;
+import dev.redgamer6427a.accomplice.model.Role;
+import dev.redgamer6427a.accomplice.model.RoundPlayer;
+import dev.redgamer6427a.accomplice.util.MiniUtil;
+import dev.redgamer6427a.accomplice.util.Utilities;
+import lombok.extern.slf4j.Slf4j;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
@@ -14,50 +20,63 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static dev.redgamer6427a.accomplice.feature.impl.ChatColorFeature.shiftHsv;
+import static dev.redgamer6427a.accomplice.util.Utilities.shiftHsv;
 
+@Slf4j
 public class CustomTabFeature extends Feature {
 
+    private static final Map<Role, Integer> aliveColors = Map.of(
+            Role.INNOCENT, 0xCC566D45, Role.DETECTIVE, 0xCC567688, Role.DOCTOR, 0xCC81546C, Role.ACCOMPLICE, 0xCC825726,
+            Role.TRAITOR, 0xCC873232, Role.FIEND, 0xCC3A2D4F
+    );
+    private static final Map<Role, Integer> deadColors = Map.of(
+            Role.INNOCENT, 0xCC293321, Role.DETECTIVE, 0xCC1C2327, Role.DOCTOR, 0xCC382530, Role.ACCOMPLICE, 0xCC332514,
+            Role.TRAITOR, 0xCC260D0D, Role.FIEND, 0xCC16121B
+    );
+    private static final Pattern tpsPattern = Pattern.compile(
+            "<gold>TPS from last 1m, 5m, 15m: </gold><[^>]+>(\\d+\\.\\d+)</[^>]+>, <[^>]+>\\d+\\.\\d+</[^>]+>, " +
+                    "<[^>]+>\\d+\\.\\d+");
+
+    private boolean isTpsCommandBotted = false;
+    private double ticksPerSecond = -1;
+
+    private static String lowerColorDead(String color) {
+        return shiftHsv(color, 0, 0, -0.2510);
+    }
+
     public void initHud() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, Accomplice.id("custom_tab"), this::extract);
+        HudElementRegistry.attachElementAfter(
+                VanillaHudElements.PLAYER_LIST, Accomplice.id("custom_tab"), this::extract);
+    }
+
+    @Override
+    protected Set<GameState> enabledIn() {
+        return Set.of(GameState.END, GameState.PLAYING);
     }
 
     private void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
 
-
-        Map<Role, Integer> ALIVE = Map.of(
-                Role.INNOCENT, 0xCC566D45, Role.DETECTIVE, 0xCC567688, Role.DOCTOR, 0xCC81546C, Role.ACCOMPLICE,
-                0xCC825726, Role.TRAITOR, 0xCC873232, Role.FIEND, 0xCC3A2D4F
-        );
-        Map<Role, Integer> DEAD = Map.of(
-                Role.INNOCENT, 0xCC293321, Role.DETECTIVE, 0xCC1C2327, Role.DOCTOR, 0xCC382530, Role.ACCOMPLICE,
-                0xCC332514, Role.TRAITOR, 0xCC260D0D, Role.FIEND, 0xCC16121B
-        );
-
-
-        if (!Accomplice.isEnabled() || !Minecraft.getInstance().options.keyPlayerList.isDown() || Minecraft.getInstance().player == null || (Accomplice.getState() != GameState.PLAYING && Accomplice.getState() != GameState.END))
+        if (!Minecraft.getInstance().options.keyPlayerList.isDown() || Minecraft.getInstance().player == null || !this.shouldRun())
             return;
 
         // CALCULATE
         RoundDataManager mgr = RoundDataManager.getCurrent();
 
-
         int playersPerColumn = 10;
         List<RoundPlayer> allPlayers = new ArrayList<>(mgr.getPlayers().values());
         allPlayers.sort(Comparator.comparing(RoundPlayer::getName));
         if (allPlayers.size() >= 15) {
-
             allPlayers.sort(
                     Comparator.comparing(RoundPlayer::getBodyStatus, Comparator.nullsLast(Comparator.naturalOrder()))
                               .thenComparing(RoundPlayer::getRole, Comparator.nullsLast(Comparator.naturalOrder()))
-                              .thenComparing(RoundPlayer::getName, Comparator.nullsLast(Comparator.naturalOrder()))
-            );
+                              .thenComparing(RoundPlayer::getName, Comparator.nullsLast(Comparator.naturalOrder())));
 
         }
 
@@ -100,7 +119,8 @@ public class CustomTabFeature extends Feature {
 
         RoundPlayer entry = mgr.getPlayers().get(Minecraft.getInstance().player.getPlainTextName());
 
-        int colorStart = entry == null ? 0xff222222 : (entry.getBodyStatus().isDead() ? DEAD : ALIVE).getOrDefault(
+        int colorStart = entry == null ? 0xff222222 : (entry.getBodyStatus()
+                                                            .isDead() ? deadColors : aliveColors).getOrDefault(
                 entry.getRole(), 0xff222222);
 
 
@@ -130,10 +150,13 @@ public class CustomTabFeature extends Feature {
 
                 }
 
-                String text =
-                        bodyPrefix + (player.getBodyStatus().isDead() && allPlayers.size() >= 15 ? "<gray>" : "") + "<head:" + player.getName() + "><b>\u200C\u200C\u200C</b>" + "<" + (player.getBodyStatus().isDead() && allPlayers.size() >= 15 ? lowerColorDead((player.getRole() == null ? "#cccccc" : player.getRole()
-                                                                                                                                                                                                                                                                                      .getColor())) : (player.getRole() == null ? "#cccccc" : player.getRole()
-                                                                                                                                                                                                                                                                                                                                                                   .getColor())) + ">" + player.getName();
+                String text = bodyPrefix + (player.getBodyStatus()
+                                                  .isDead() && allPlayers.size() >= 15 ? "<gray>" : "") + "<head:" + player.getName() + "><b>\u200C\u200C\u200C</b>" + "<" + (player.getBodyStatus()
+                                                                                                                                                                                    .isDead() && allPlayers.size() >= 15 ? lowerColorDead(
+                        (player.getRole() == null ? "#cccccc" : player.getRole()
+                                                                      .getColor())) : (player.getRole() == null ?
+                                                                                       "#cccccc" : player.getRole()
+                                                                                                                                    .getColor())) + ">" + player.getName();
 
                 graphics.text(
                         font, MiniUtil.fromMini(text), x + (bodyPrefix.isEmpty() ? bodyPrefixWidth : 0),
@@ -143,6 +166,17 @@ public class CustomTabFeature extends Feature {
             }
             colsI++;
         }
+
+        drawRoleCounts(graphics, font, topPadding);
+
+        if (ticksPerSecond != 20 && ticksPerSecond != -1) {
+            drawTps(graphics, font);
+        }
+    }
+
+    private void drawRoleCounts(GuiGraphicsExtractor graphics, Font font, int topPadding) {
+
+        RoundDataManager mgr = RoundDataManager.getCurrent();
 
         Map<Role, Integer> roles = mgr.getRoleCounts();
         Map<Role, Integer> deadRoles = new EnumMap<>(Role.class);
@@ -160,12 +194,12 @@ public class CustomTabFeature extends Feature {
 
                 String text = Utilities.properCase(
                         roleCount.getKey().name()) + (rem != 1 ? "s" : "") + "<" + roleCount.getKey()
-                                                                                                             .getColor() + "> █";
+                                                                                            .getColor() + "> █";
                 Component comp = MiniUtil.fromMini(text);
                 int x = graphics.guiWidth() / 10 * 9 - font.width(comp);
 
                 if (rem != roleCount.getValue()) {
-                    text += "<reset> " + rem + "<gray> / " + roleCount.getValue() ;
+                    text += "<reset> " + rem + "<gray> / " + roleCount.getValue();
                 } else {
                     text += " <reset>" + rem;
                 }
@@ -182,8 +216,7 @@ public class CustomTabFeature extends Feature {
             for (Map.Entry<Role, Integer> roleCount : deadRoles.entrySet()) {
                 int rem = remaining.get(roleCount.getKey());
 
-                String text = "<gray>" + Utilities.properCase(
-                        roleCount.getKey().name()) + (rem != 1 ? "s" : "") + " █";
+                String text = "<gray>" + Utilities.properCase(roleCount.getKey().name()) + (rem != 1 ? "s" : "") + " █";
                 Component comp = MiniUtil.fromMini(text);
                 int x = graphics.guiWidth() / 10 * 9 - font.width(comp);
 
@@ -209,49 +242,43 @@ public class CustomTabFeature extends Feature {
                 allCount += count;
             }
 
-            Component comp = MiniUtil.fromMini("<white>= "+remainingCount + (allCount != remainingCount ? " <gray>/ "+allCount : ""));
+            Component comp = MiniUtil.fromMini(
+                    "<white>= " + remainingCount + (allCount != remainingCount ? " <gray>/ " + allCount : ""));
             int x = graphics.guiWidth() / 10 * 9 - font.width("=");
             graphics.text(font, comp, x, y, 0xffffffff);
         }
-        if (ticksPerSecond != 20 && ticksPerSecond != -1) {
-            float lerp;
+    }
 
-            int col1 = 0x90FF3D;
-            int col2 = 0xFF4242;
+    private void drawTps(GuiGraphicsExtractor graphics, Font font) {
+        String hex = getTpsStringColored();
 
-            if (ticksPerSecond >= 15) {
-                lerp = (float) (1-(ticksPerSecond-15)/5f);
-                col2 = 0xFFD621;
-            } else {
-                lerp = (float) (1-(ticksPerSecond-5)/15f);
-                col1 = 0xFFD621;
-            }
+        Component tps = MiniUtil.fromMini("<white>TPS: <" + hex + ">" + ticksPerSecond);
 
+        int pad = 10;
+        graphics.text(font, tps, pad, graphics.guiHeight() - pad - font.lineHeight + 2, 0xffffffff);
+    }
 
-            int tpsColor = Utilities.lerpColor(col1, col2, lerp);
+    private @NonNull String getTpsStringColored() {
+        float lerp;
 
+        int col1 = 0x90FF3D; // green
+        int col2 = 0xFF4242; // red
 
-
-            String hex = String.format("#%06X", tpsColor & 0xFFFFFF);
-
-            Component tps = MiniUtil.fromMini("<white>TPS: <"+hex+">"+ticksPerSecond);
-
-            int pad = 10;
-            graphics.text(font, tps, pad, graphics.guiHeight() - pad - font.lineHeight + 2, 0xffffffff);
+        if (ticksPerSecond >= 15) {
+            lerp = (float) (1 - (ticksPerSecond - 15) / 5f);
+            col2 = 0xFFD621; // yellow
+        } else {
+            lerp = (float) (1 - (ticksPerSecond - 5) / 15f);
+            col1 = 0xFFD621; // yellow
         }
+
+        int tpsColor = Utilities.lerpColor(col1, col2, lerp);
+
+        return String.format("#%06X", tpsColor & 0xFFFFFF);
     }
-
-    private boolean isTpsAutomated = false;
-
-    private static String lowerColorDead(String color) {
-        return shiftHsv(color, 0, 0, -0.2510);
-    }
-
 
     @Override
     public void tick(long ticks) {
-        if (!Accomplice.isEnabled()) return;
-
         if (Minecraft.getInstance().player == null) return;
 
         if (ticks % 200 == 0) {
@@ -269,22 +296,15 @@ public class CustomTabFeature extends Feature {
             });
 
             if (tpsAvailable.get()) {
-               Minecraft.getInstance().player.connection.sendCommand("tps");
-               isTpsAutomated = true;
+                Minecraft.getInstance().player.connection.sendCommand("tps");
+                isTpsCommandBotted = true;
             }
-
         }
 
     }
-    private static final Pattern tpsPattern = Pattern.compile(
-            "<gold>TPS from last 1m, 5m, 15m: </gold><[^>]+>(\\d+\\.\\d+)</[^>]+>, <[^>]+>\\d+\\.\\d+</[^>]+>, <[^>]+>\\d+\\.\\d+");
-
-    private double ticksPerSecond = -1;
 
     @Override
     public boolean vetoMessage(Component message) {
-
-        if (!Accomplice.isEnabled()) return false;
 
         String text = MiniUtil.toMini(message);
         Matcher m = tpsPattern.matcher(text);
@@ -293,16 +313,15 @@ public class CustomTabFeature extends Feature {
                 ticksPerSecond = Double.parseDouble(m.group(1));
 
             } catch (NumberFormatException e) {
-                // LOG IT
+                log.error("Invalid tps in '{}'", text, e);
             }
 
-            if (isTpsAutomated) {
-                isTpsAutomated = false;
+            if (isTpsCommandBotted) {
+                isTpsCommandBotted = false;
                 return true;
             }
 
         }
-
 
         return false;
     }

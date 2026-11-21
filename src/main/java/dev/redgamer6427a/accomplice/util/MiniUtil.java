@@ -14,5 +14,12 @@ public class MiniUtil {
         return MinecraftClientAudiences.of().asNative(MiniMessage.miniMessage().deserialize(mini));
     }
 
+    public static String padding(int amount) {
+
+        if (amount == 0) return "";
+
+        return "<bold>"+"\u200C".repeat(amount)+"</bold>";
+    }
+
 
 }

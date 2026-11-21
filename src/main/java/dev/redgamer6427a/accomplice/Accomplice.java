@@ -1,11 +1,12 @@
 package dev.redgamer6427a.accomplice;
 
-import dev.redgamer6427a.accomplice.commands.DumpAccInfo;
-import dev.redgamer6427a.accomplice.commands.DumpDisplay;
-import dev.redgamer6427a.accomplice.commands.ToggleDebug;
-import dev.redgamer6427a.accomplice.commands.ToggleMinimessageView;
+import dev.redgamer6427a.accomplice.commands.*;
 import dev.redgamer6427a.accomplice.feature.core.*;
 import dev.redgamer6427a.accomplice.feature.impl.*;
+import dev.redgamer6427a.accomplice.manager.FeatureManager;
+import dev.redgamer6427a.accomplice.manager.RoundDataManager;
+import dev.redgamer6427a.accomplice.manager.SidebarTitle;
+import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.util.*;
 import lombok.Getter;
 import net.fabricmc.api.ModInitializer;
@@ -23,54 +24,22 @@ public class Accomplice implements ModInitializer {
     @Getter
     private static GameState state = GameState.INACTIVE;
 
-    @Override
-    public void onInitialize() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(ToggleMinimessageView.command());
-            dispatcher.register(ToggleDebug.command());
-            dispatcher.register(DumpDisplay.command());
-            dispatcher.register(DumpAccInfo.command());
-        });
-        FeatureManager.registerFeature(new MiniMessageViewerFeature());
-        FeatureManager.registerFeature(new StateManagerFeature());
-        FeatureManager.registerFeature(new DisplayParserFeature());
-        FeatureManager.registerFeature(new ChatColorFeature());
-        FeatureManager.registerFeature(new TeleporterWaypointFeature());
-        FeatureManager.registerFeature(new TNTWaypointFeature());
-        FeatureManager.registerFeature(new NameTagRoleFeature());
-        FeatureManager.registerFeature(new CustomTabFeature());
-        FeatureManager.registerFeature(new VotingMenuFeature());
-
-
-        ChatFeatureHook.init();
-        ConnectionFeatureHook.init();
-        TablistFeatureHook.init();
-        WorldFeatureHook.init();
-        SidebarFeatureHook.init();
-        TickFeatureHook.init();
-
-    }
-
     private static void publishStateChange(GameState state) {
-
         FeatureManager.getFeatures().forEach(feature -> {
             feature.stateChange(Accomplice.state, state);
         });
 
         Accomplice.state = state;
+        Messages.displayDebugMessage("Now in state " + state.name());
     }
 
     public static void disable() {
         if (!enabled) return;
         Messages.displayInfoMessage("Disabled Accomplice");
         enabled = false;
-
-
-
         publishStateChange(GameState.INACTIVE);
         TeleporterWaypointFeature.setTeleporterPos(null);
         RoundDataManager.reset();
-
     }
 
     public static void enable() {
@@ -102,13 +71,11 @@ public class Accomplice implements ModInitializer {
 
     public static void stateWaiting() {
         publishStateChange(GameState.WAITING);
-        Messages.displayDebugMessage("Now in state WAITING");
         RoundDataManager.reset();
     }
 
     public static void stateStarting() {
         publishStateChange(GameState.STARTING);
-        Messages.displayDebugMessage("Now in state STARTING");
         RoundDataManager.reset();
         TeleporterWaypointFeature.setTeleporterPos(null);
         TNTWaypointFeature.setTntPos(null);
@@ -116,18 +83,46 @@ public class Accomplice implements ModInitializer {
 
     public static void stateEnd() {
         publishStateChange(GameState.END);
-        Messages.displayDebugMessage("Now in state END");
         TeleporterWaypointFeature.setTeleporterPos(null);
         TNTWaypointFeature.setTntPos(null);
     }
 
     public static void statePlaying() {
         publishStateChange(GameState.PLAYING);
-        Messages.displayDebugMessage("Now in state PLAYING");
+
     }
 
     public static Identifier id(String path) {
         return Identifier.tryBuild(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            RootCommand.init();
+            RootCommand.addNode(ToggleMinimessageView.command());
+            RootCommand.addNode(ToggleDebug.command());
+            RootCommand.addNode(DumpDisplay.command());
+            RootCommand.addNode(DumpAccInfo.command());
+            dispatcher.register(RootCommand.get());
+        });
+        FeatureManager.registerFeature(new MiniMessageViewerFeature());
+        FeatureManager.registerFeature(new StateManagerFeature());
+        FeatureManager.registerFeature(new DisplayParserFeature());
+        FeatureManager.registerFeature(new ChatColorFeature());
+        FeatureManager.registerFeature(new TeleporterWaypointFeature());
+        FeatureManager.registerFeature(new TNTWaypointFeature());
+        FeatureManager.registerFeature(new NameTagRoleFeature());
+        FeatureManager.registerFeature(new CustomTabFeature());
+        FeatureManager.registerFeature(new VotingMenuFeature());
+
+        ChatFeatureHook.init();
+        ConnectionFeatureHook.init();
+        TablistFeatureHook.init();
+        WorldFeatureHook.init();
+        SidebarFeatureHook.init();
+        TickFeatureHook.init();
+
     }
 
 }

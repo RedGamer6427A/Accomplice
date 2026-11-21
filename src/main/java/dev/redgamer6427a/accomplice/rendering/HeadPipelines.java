@@ -1,4 +1,4 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.rendering;
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -11,5 +11,6 @@ public final class HeadPipelines {
             .withFragmentShader(Identifier.fromNamespaceAndPath("accomplice", "core/desaturate"))
             .build());
 
+    @SuppressWarnings({"unused", "EmptyMethod"})
     public static void init() {}
 }

@@ -1,4 +1,4 @@
-package dev.redgamer6427a.accomplice.util;
+package dev.redgamer6427a.accomplice.manager;
 
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;

@@ -1,7 +1,10 @@
 package dev.redgamer6427a.accomplice.screen;
 
 import dev.redgamer6427a.accomplice.feature.impl.VotingMenuFeature;
-import dev.redgamer6427a.accomplice.util.*;
+import dev.redgamer6427a.accomplice.model.MapData;
+import dev.redgamer6427a.accomplice.rendering.IsoHeads;
+import dev.redgamer6427a.accomplice.util.MiniUtil;
+import dev.redgamer6427a.accomplice.util.Utilities;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -11,20 +14,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
 public class VotingScreen extends Screen {
-    private static int ICON = 12;
-    private static float SCALE = 1f;
+    private static final int ICON = 12;
+    private static final float SCALE = 1f;
     private static int TILE_W = Math.round(ICON * SCALE);
     private static int ROW_STEP = Math.round(12 * SCALE);
-    private static float HEAD_SCALE = 1.125f;
-    private static int HALF = 8;
     boolean clicked = false;
 
     public VotingScreen() {
-        HeadHatState.hideHat = true;
         super(Component.empty());
     }
 
@@ -52,7 +53,9 @@ public class VotingScreen extends Screen {
                     int py = y0 + row * ROW_STEP;
 
                     pose.pushMatrix();
+                    int HALF = 8;
                     pose.translate(px + HALF, py + HALF); // move to icon center
+                    float HEAD_SCALE = 1.125f;
                     pose.scale(HEAD_SCALE, HEAD_SCALE);
                     graphics.item(item, -HALF, -HALF);    // draw centered on origin
                     pose.popMatrix();
@@ -64,7 +67,7 @@ public class VotingScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(KeyEvent event) {
+    public boolean keyPressed(@NonNull KeyEvent event) {
 
         if (VotingMenuFeature.getToggleKey().matches(event)) {
             onClose();
@@ -72,16 +75,17 @@ public class VotingScreen extends Screen {
         return super.keyPressed(event);
     }
 
+    @SuppressWarnings("SpellCheckingInspection")
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         List<MapData> mapData = VotingMenuFeature.getData();
 
-        // TODO: calc
-        boolean isMapToken = false;
+        boolean isMapToken = mapData.stream().anyMatch(MapData::isMapToken);
 
         int mapCount = mapData.size();
-        Component title = !isMapToken ? MiniUtil.fromMini(
-                "<#90FF3D>⏩ <white>Click to vote for a map.") : MiniUtil.fromMini("<red>error");
+        Component mapToken = MiniUtil.fromMini("<#D4AA2A>⧈ <#cccccc>Map Token");
+
+        Component title = !isMapToken ? MiniUtil.fromMini("<#90FF3D>⏩ <white>Click to vote for a map.") : mapToken;
 
         int maxNameWidth = Utilities.getMaxMapTextWidth(font, mapData, font.width(title));
 
@@ -121,7 +125,6 @@ public class VotingScreen extends Screen {
         int i = 0;
 
 
-        // List<Integer> cols = List.of(0xffff0000, 0xff00ff00, 0xff0000ff, 0xffffff00, 0xffff00ff, 0xff00ffff);
         // map boxes
 
         int mouseSelectedSlot = -1;
@@ -129,7 +132,7 @@ public class VotingScreen extends Screen {
 
         for (MapData map : mapData) {
             int boxY = rootY + i * (voteBoxHeight - 1) + (titleBoxHeight - 1);
-            if (!map.selected()) {
+            if (!map.selected() && !map.isMapToken()) {
                 IsoHeads.drawHead(graphics, map.icon(), rootX + 1, boxY + 1, rootX + width, boxY + voteBoxHeight, 1f);
             } else {
                 IsoHeads.drawHead(graphics, map.icon(), rootX + 1, boxY + 1, rootX + width, boxY + voteBoxHeight, 0f);
@@ -138,20 +141,30 @@ public class VotingScreen extends Screen {
             int color = Utilities.skinHeadColor(map.icon());
             int color2 = Utilities.adjustColor(color, 0.4f, 0.3f, 1);
             Component name = MiniUtil.fromMini(
-                    (map.selected() ? "<#90FF3D>⏵ " : "") + "<#" + (map.selected() ? Utilities.toRgbHex(color) : "aaaaaa") + ">" + map.name());
+                    (map.selected() || map.isMapToken() ? "<#90FF3D>⏵ " : "") + "<#" + (map.selected() || map.isMapToken() ? Utilities.toRgbHex(
+                            color) : "aaaaaa") + ">" + map.name());
 
             int nameLen = font.width(name);
 
-            Component author = MiniUtil.fromMini("<#999999>by <#cccccc>" + map.author());
+            Component author = MiniUtil.fromMini("<#999999>by <#cccccc>" + map.author()
+                                                                              .replace("&", "<#999999>&<#cccccc>")
+                                                                              .replace(",", "<#999999>,<#cccccc>"));
 
             int authorLen = font.width(author);
 
-            Component mapToken = MiniUtil.fromMini("<#D4AA2A>⧈ <#cccccc>Map Token");
             int mapTokenLen = font.width(mapToken);
 
-            int maxLen = Math.max(mapTokenLen, Math.max(authorLen, nameLen));
+            float desaturation = map.selected() || map.isMapToken() ? 0f : 1f;
+            graphics.fill(
+                    rootX + margin - 2, boxY + margin - 2, rootX + nameLen + margin + 2,
+                    boxY + margin + font.lineHeight + 2, Utilities.adjustColor(color2, desaturation, 0f, 0.7f)
+            );
+            graphics.fill(
+                    rootX + margin - 2, boxY + margin + font.lineHeight + padding - 1, rootX + authorLen + margin + 2,
+                    boxY + margin + padding + font.lineHeight * 2 + 3,
+                    Utilities.adjustColor(color2, desaturation, 0f, 0.7f)
+            );
 
-            graphics.fill(rootX + 1, boxY + 1, rootX + maxLen + margin + padding, boxY + voteBoxHeight, Utilities.adjustColor(color2, (map.selected() ? 0f : 1f), 0f, 0.9f));
 
             graphics.outline(rootX, boxY, width, voteBoxHeight, 0xff888888);
             boolean mouseSelected =
@@ -172,32 +185,56 @@ public class VotingScreen extends Screen {
 
                 int color2percent = Utilities.adjustColor(color, 0.4f * votePercent, 0.3f * votePercent, 1);
 
+                Component votesText = MiniUtil.fromMini(
+                        "<" + (map.voteCount > 0 ? "white" : "gray") + ">" + map.voteCount);
+                int voteTextLen = font.width(votesText);
+
+                int x1 = rootX + (width - margin - barPadding) - voteTextLen;
                 graphics.fill(
 
-                        rootX + margin - 1, barY1 - 1, rootX + (int) ((width - margin - barPadding)) + 1, barY2 + 1,
-                        0xff444444
+                        rootX + margin - 1, barY1 - 1, x1 + 1, barY2 + 1, 0xff444444
 
                 );
 
-                graphics.fill(
-                        rootX + margin, barY1, rootX + (int) ((width - margin - barPadding)), barY2, 0xff333333
-                );
+                graphics.fill(rootX + margin, barY1, x1, barY2, 0xff333333);
 
 
                 Utilities.fillGradientHorizontal(
-                        graphics, rootX + margin, barY1, rootX + (int) ((width - margin - barPadding) * votePercent),
-                        barY2, (map.selected() ? color : 0xffcccccc), (map.selected() ? color2percent : 0xff777777)
+                        graphics, rootX + margin, barY1,
+                        rootX + (int) ((width - margin - barPadding) * votePercent) - voteTextLen, barY2,
+                        (map.selected() ? color : 0xffcccccc), (map.selected() ? color2percent : 0xff777777)
                 );
+
+
+                graphics.fill(
+                        rootX + width - margin + 2 - voteTextLen - 2, boxY + margin + font.lineHeight * 2 + padding + 1,
+                        rootX + width - margin + 4, boxY + margin + padding * 2 + font.lineHeight * 3 + 1,
+                        Utilities.adjustColor(color2, map.selected() ? 0f : 1f, 0f, 0.7f)
+                );
+
+                graphics.text(
+                        font, votesText, rootX + width - margin + 2 - voteTextLen,
+                        boxY + margin + font.lineHeight * 2 + padding + 3, 0xffffffff
+                );
+
+
             } else {
+
+                graphics.fill(
+                        rootX + margin - 2, boxY + margin + font.lineHeight * 2 + padding + 3,
+                        rootX + mapTokenLen + margin + 2, boxY + margin + padding * 2 + font.lineHeight * 3 + 2,
+                        Utilities.adjustColor(color2, 0f, 0f, 0.7f)
+                );
+
+
                 graphics.text(
                         font, mapToken, rootX + margin, boxY + margin + (font.lineHeight + padding) * 2, 0xffffffff);
+
 
             }
 
 
-
             i++;
-
 
 
         }
@@ -211,9 +248,12 @@ public class VotingScreen extends Screen {
         }
 
         if (mouseSelectedSlotNumber != -1) {
-            int boxY= (rootY + mouseSelectedSlotNumber * (voteBoxHeight - 1) + (titleBoxHeight - 1));
-            graphics.outline(rootX, boxY , width, voteBoxHeight, 0xffeeeeee);
-            graphics.fill(rootX + 1, boxY + 1, rootX + width, boxY + voteBoxHeight, Utilities.adjustColor(0xffffffff, 0f, 0f, 0.3f));
+            int boxY = (rootY + mouseSelectedSlotNumber * (voteBoxHeight - 1) + (titleBoxHeight - 1));
+            graphics.outline(rootX, boxY, width, voteBoxHeight, 0xffeeeeee);
+            graphics.fill(
+                    rootX + 1, boxY + 1, rootX + width, boxY + voteBoxHeight,
+                    Utilities.adjustColor(0xffffffff, 0f, 0f, 0.3f)
+            );
 
         }
 
@@ -235,7 +275,6 @@ public class VotingScreen extends Screen {
 
     @Override
     public void onClose() {
-        HeadHatState.hideHat = false;
         VotingMenuFeature.disable();
     }
 
