@@ -119,7 +119,9 @@ public class CustomTabFeature extends Feature {
 
         RoundPlayer entry = mgr.getPlayers().get(Minecraft.getInstance().player.getPlainTextName());
 
-        int colorStart = entry == null ? 0xff222222 : (entry.getBodyStatus()
+
+
+        int colorStart = (entry == null || entry.getRole() == null) ? 0xff222222 : (entry.getBodyStatus()
                                                             .isDead() ? deadColors : aliveColors).getOrDefault(
                 entry.getRole(), 0xff222222);
 

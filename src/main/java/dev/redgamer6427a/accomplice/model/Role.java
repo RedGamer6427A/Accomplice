@@ -10,6 +10,7 @@ public enum Role {
     ACCOMPLICE(Team.CRIMINALS, 0, "#FF8A00"),
     TRAITOR(Team.CRIMINALS, 4, "#FF4242"),
     FIEND(Team.FIENDS, 0, "#8354CC"),
+    MINION(Team.FIENDS, 0, "#FCD53A")
 
 
     ;

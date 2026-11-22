@@ -2,7 +2,7 @@ package dev.redgamer6427a.accomplice.feature.impl;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
-import dev.redgamer6427a.accomplice.commands.ToggleMinimessageView;
+import dev.redgamer6427a.accomplice.commands.ToggleMinimessageViewerCommand;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
 import dev.redgamer6427a.accomplice.feature.core.Priority;
 import net.kyori.adventure.platform.modcommon.MinecraftClientAudiences;
@@ -20,7 +20,7 @@ public class MiniMessageViewerFeature extends Feature {
 
 
 
-        if (!ToggleMinimessageView.isEnabled || Minecraft.getInstance().level == null) return message;
+        if (!ToggleMinimessageViewerCommand.isEnabled || Minecraft.getInstance().level == null) return message;
         String serialized = "Could not serialize";
         try {
             serialized = MiniMessage.miniMessage().serialize(MinecraftClientAudiences.of().asAdventure(message));

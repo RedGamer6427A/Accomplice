@@ -209,4 +209,8 @@ public class VotingMenuFeature extends Feature {
 
     }
 
+    public static String formatMapName(MapData mapData) {
+        return mapData.name().replace("[TEST]", "<blue>[TEST]");
+    }
+
 }

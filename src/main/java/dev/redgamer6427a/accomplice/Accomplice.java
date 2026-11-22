@@ -8,7 +8,8 @@ import dev.redgamer6427a.accomplice.manager.FeatureManager;
 import dev.redgamer6427a.accomplice.manager.RoundDataManager;
 import dev.redgamer6427a.accomplice.manager.SidebarTitle;
 import dev.redgamer6427a.accomplice.model.GameState;
-import dev.redgamer6427a.accomplice.util.*;
+import dev.redgamer6427a.accomplice.util.Messages;
+import dev.redgamer6427a.accomplice.util.MiniUtil;
 import lombok.Getter;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -104,11 +105,14 @@ public class Accomplice implements ModInitializer {
     public void onInitialize() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             RootCommand.init();
-            RootCommand.addNode(ToggleMinimessageView.command());
-            RootCommand.addNode(ToggleDebug.command());
-            RootCommand.addNode(DumpDisplay.command());
-            RootCommand.addNode(DumpAccInfo.command());
+            RootCommand.addNode(ToggleMinimessageViewerCommand.command());
+            RootCommand.addNode(ToggleDebugCommand.command());
+            RootCommand.addNode(DumpDisplayCommand.command());
+            RootCommand.addNode(InfoCommand.command());
             dispatcher.register(RootCommand.get());
+
+            dispatcher.register(SetRoleCommand.alias(dispatcher.register(SetRoleCommand.command())));
+
         });
         FeatureManager.registerFeature(new MiniMessageViewerFeature());
         FeatureManager.registerFeature(new StateManagerFeature());

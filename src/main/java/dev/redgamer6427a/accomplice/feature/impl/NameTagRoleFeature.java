@@ -1,6 +1,6 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
-import dev.redgamer6427a.accomplice.commands.ToggleDebug;
+import dev.redgamer6427a.accomplice.commands.ToggleDebugCommand;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
 import dev.redgamer6427a.accomplice.util.MiniUtil;
 import dev.redgamer6427a.accomplice.manager.RoundDataManager;
@@ -12,7 +12,7 @@ public class NameTagRoleFeature extends Feature {
     public Component onEditNameTag(Component component) {
         if (component == null) return null;
 
-        if (ToggleDebug.isDebugging) {
+        if (ToggleDebugCommand.isDebugging) {
             return Component.literal(MiniUtil.toMini(component));
         }
 

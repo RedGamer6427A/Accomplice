@@ -21,6 +21,7 @@
 - round review in voting menu / tab list
 - round list stats style but like logs
 - better command system
+- pregame message delayer ~3s
 
 ### DONE
 - better voting menu

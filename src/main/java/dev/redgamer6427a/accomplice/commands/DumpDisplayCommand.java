@@ -15,10 +15,10 @@ import net.minecraft.world.entity.HumanoidArm;
 import java.util.Objects;
 
 @Slf4j
-public class DumpDisplay {
+public class DumpDisplayCommand {
     @SuppressWarnings("SpellCheckingInspection")
 
-    public static LiteralArgumentBuilder<FabricClientCommandSource> command(){
+    public static LiteralArgumentBuilder<FabricClientCommandSource> command() {
         return ClientCommands.literal("dumpdisplay").executes(context -> {
 
             if (Minecraft.getInstance().player == null) return 1;
@@ -40,15 +40,18 @@ public class DumpDisplay {
                                                       .stripTrailing()
                 );
 
-                log.info(
-                        "ITEM: {}", MiniMessage.miniMessage()
-                                               .serialize(Objects.requireNonNull(MinecraftClientAudiences.of()
-                                                                                                         .asAdventure(
-                                                                                                                 Minecraft.getInstance().player.getItemHeldByArm(
-                                                                                                                                  HumanoidArm.RIGHT)
-                                                                                                                                               .getCustomName())))
-                                               .stripTrailing()
-                );
+                if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getItemHeldByArm(
+                        HumanoidArm.RIGHT).getCustomName() != null) {
+                    log.info(
+                            "ITEM: {}", MiniMessage.miniMessage()
+                                                   .serialize(Objects.requireNonNull(MinecraftClientAudiences.of()
+                                                                                                             .asAdventure(
+                                                                                                                     Minecraft.getInstance().player.getItemHeldByArm(
+                                                                                                                                      HumanoidArm.RIGHT)
+                                                                                                                                                   .getCustomName())))
+                                                   .stripTrailing()
+                    );
+                }
 
                 Messages.displayInfoMessage("Dumped the display info.");
                 return 1;
