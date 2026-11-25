@@ -65,8 +65,7 @@
 </underlined><br>  <#90FF3D>█<bold>‌‌</bold></#90FF3D>6 innocents  <bold>‌‌‌</bold>  <#FF61B5>█<bold>‌‌</bold></#FF61B5>4 doctors    <bold>‌‌‌</bold>  <#FF8A00>█<bold>‌‌</bold></#FF8A00>2 accomplices<bold></bold><br>  <#73CDFF>█<bold>‌‌</bold></#73CDFF>2 detectives <bold>‌‌‌</bold>  <#FF4242>█<bold>‌‌</bold></#FF4242>4 traitors    <bold>‌‌‌</bold>  <#8354CC>█<bold>‌‌</bold></#8354CC>2 fiends       <bold></bold>
 
 {"text":"","extra":[{"text":"⏩","color":"#BCFF4F"},{"text":"","extra":[" ",{"text":"","extra":[{"text":"","extra":["Criminal wins!"]},{"text":"","extra":[" click ",{"text":"here","color":"gray","underlined":true,"click_event":{"id":"hypercube:plot_command","payload":{"command":"@viewroundinfo"},"action":"custom"}}]}]}],"color":"white"}," to view round information."]}
-
-
+{"text":"","extra":[{"text":"⏩","color":"#BCFF4F"},{"text":"","extra":[" ",{"text":"","extra":[{"text":"","extra":["Innocents win!"]},{"text":"","extra":[" click ",{"text":"here","color":"gray","underlined":true,"click_event":{"id":"hypercube:plot_command","payload":{"command":"@viewroundinfo"},"action":"custom"}}]}]}],"color":"white"}," to view round information."]}
 <gold>TPS from last 1m, 5m, 15m: </gold><green>20.0</green>, <green>20.0</green>, <green>20.0
 
 <gold>◴ <gray><green>36.0</green>/<green>17.1</green>/<red>59.8</red><yellow>, </yellow><green>38.0</green>/<green>16.9</green>/<red>96.8</red><yellow>, </yellow><green>35.7</green>/<green>13.3</green>/<red>102.5

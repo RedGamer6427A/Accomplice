@@ -24,34 +24,52 @@ public class SetRoleCommand {
     public static LiteralArgumentBuilder<FabricClientCommandSource> command() {
         return ClientCommands.literal("setrole")
                              .then(ClientCommands.argument("player", StringArgumentType.word())
-                                                 .suggests((_, builder) -> {
+                                                 .suggests((ctx, builder) -> {
 
                                                      Collection<String> playerNames = RoundDataManager.getCurrent()
                                                                                                       .getPlayers()
                                                                                                       .keySet();
-
+                                                     String current = ctx.getArgument("player", String.class)
+                                                                         .toLowerCase(Locale.ROOT);
                                                      for (String playerName : playerNames) {
-                                                         builder.suggest(playerName);
+                                                         if (playerName.toLowerCase(Locale.ROOT).startsWith(current)) {
+                                                             builder.suggest(playerName);
+
+                                                         }
+
                                                      }
 
-                                                     builder.suggest("everyone");
+                                                     if ("everyone".startsWith(current)) builder.suggest("everyone");
 
                                                      return builder.buildFuture();
                                                  })
                                                  .then(ClientCommands.argument("role", StringArgumentType.word())
-                                                                     .suggests((context, builder) -> {
+                                                                     .suggests((ctx, builder) -> {
 
-                                                                         Collection<String> roles = Arrays.stream(
-                                                                                                                  Role.values())
-                                                                                                          .map(role -> role.name()
-                                                                                                                           .toLowerCase(
-                                                                                                                                   Locale.ROOT))
-                                                                                                          .toList();
+                                                                         Collection<String> roles =
+                                                                                 new java.util.ArrayList<>(
+                                                                                 Arrays.stream(Role.values())
+                                                                                       .map(role -> role.name()
+                                                                                                        .toLowerCase(
+                                                                                                                Locale.ROOT))
+                                                                                       .toList());
+                                                                         roles.add("unknown");
+                                                                         String current;
+                                                                         try {
+                                                                             current = ctx.getArgument(
+                                                                                                  "role",
+                                                                                                  String.class
+                                                                                          )
+                                                                                          .toLowerCase(Locale.ROOT);
+                                                                         } catch (IllegalArgumentException ignored) {
+                                                                             current = "";
+                                                                         }
 
                                                                          for (String role : roles) {
-                                                                             builder.suggest(role);
+                                                                             if (role.toLowerCase(
+                                                                                     Locale.ROOT).startsWith(current))
+                                                                                 builder.suggest(role);
                                                                          }
-                                                                         builder.suggest("unknown");
                                                                          return builder.buildFuture();
                                                                      })
                                                                      .executes(context -> {
@@ -134,12 +152,11 @@ public class SetRoleCommand {
     private static void success(Role role, String player) {
         if (role == null) {
             Messages.displayInfoMessage(
-                    "Set " + player + "'s role to <#"+ MiniUtil.Colors.UNKNOWN_ROLE.str() +">unknown<white>.");
+                    "Set " + player + "'s role to <#" + MiniUtil.Colors.UNKNOWN_ROLE.str() + ">unknown<white>.");
         } else {
-            Messages.displayInfoMessage(
-                    "Set " + player + "'s role to <" + role.getColor() + ">" + role.name()
-                                                                                   .toLowerCase(
-                                                                                           Locale.ROOT) + "<white>.");
+            Messages.displayInfoMessage("Set " + player + "'s role to <" + role.getColor() + ">" + role.name()
+                                                                                                       .toLowerCase(
+                                                                                                               Locale.ROOT) + "<white>.");
         }
     }
 

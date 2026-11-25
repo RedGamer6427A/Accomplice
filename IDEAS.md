@@ -2,7 +2,6 @@
 - replay integration
 - round info collector & aggregator
 - stats collector 
-  - config
 - instant role set via title or chat
 - pregame/waiting tab list? or better tab list?
 - kill = undiscovered
@@ -33,4 +32,6 @@
 
 ### BEFORE RELEASE
 - document stuff
+- config
+- cleanup
 
