@@ -41,6 +41,10 @@ public class MiniUtil {
         return mini;
     }
 
+    public static String getPlainText(Component component) {
+        return component.getString().replaceAll("§[a-zA-Z0-9]", "");
+    }
+
 
     public static String padding(int amount) {
 

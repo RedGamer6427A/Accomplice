@@ -10,7 +10,7 @@ public class ToggleDebugCommand {
     public static boolean isDebugging = false;
     @SuppressWarnings("SpellCheckingInspection")
     public static LiteralArgumentBuilder<FabricClientCommandSource> command(){
-        return ClientCommands.literal("toggledebug").executes(context -> {
+        return ClientCommands.literal("debug").executes(context -> {
             isDebugging = !isDebugging;
             Messages.displayInfoMessage((isDebugging ? "<green>Enabled" : "<red>Disabled") + " <reset>the debugger.");
             return 1;

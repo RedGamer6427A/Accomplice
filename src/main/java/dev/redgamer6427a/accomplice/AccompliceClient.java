@@ -1,6 +1,5 @@
 package dev.redgamer6427a.accomplice;
 
-import dev.redgamer6427a.accomplice.manager.FeatureManager;
 import dev.redgamer6427a.accomplice.feature.impl.CustomTabFeature;
 import dev.redgamer6427a.accomplice.feature.impl.VotingMenuFeature;
 import dev.redgamer6427a.accomplice.rendering.HeadPipelines;
@@ -13,8 +12,16 @@ public class AccompliceClient implements ClientModInitializer {
 
         HeadPipelines.init();
 
-        FeatureManager.getFeatures().stream().filter(feature -> feature.getClass().equals(CustomTabFeature.class)).forEach(feature -> ((CustomTabFeature) feature).initHud());
+        Accomplice.getFeaturesService()
+                  .getFeatures()
+                  .stream()
+                  .filter(feature -> feature.getClass().equals(CustomTabFeature.class))
+                  .forEach(feature -> ((CustomTabFeature) feature).initHud());
 
-        FeatureManager.getFeatures().stream().filter(feature -> feature.getClass().equals(VotingMenuFeature.class)).forEach(feature -> ((VotingMenuFeature) feature).initHud());
+        Accomplice.getFeaturesService()
+                  .getFeatures()
+                  .stream()
+                  .filter(feature -> feature.getClass().equals(VotingMenuFeature.class))
+                  .forEach(feature -> ((VotingMenuFeature) feature).initHud());
     }
 }

@@ -1,10 +1,10 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
+import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.commands.ToggleDebugCommand;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.util.MiniUtil;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
+import dev.redgamer6427a.accomplice.util.MiniUtil;
 import net.minecraft.network.chat.Component;
 
 public class NameTagRoleFeature extends Feature {
@@ -16,7 +16,7 @@ public class NameTagRoleFeature extends Feature {
             return Component.literal(MiniUtil.toMini(component));
         }
 
-        RoundPlayer roundPlayer = RoundDataManager.getCurrent().getPlayers().get(MiniUtil.toMini(component));
+        RoundPlayer roundPlayer = Accomplice.getRoundDataService().getPlayers().get(MiniUtil.toMini(component));
 
         if (roundPlayer != null) {
             if (roundPlayer.getRole() != null) {
@@ -25,4 +25,5 @@ public class NameTagRoleFeature extends Feature {
         }
         return component;
     }
+
 }

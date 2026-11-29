@@ -34,4 +34,11 @@ public enum Role {
         return (int) Long.parseLong(hex, 16);
     }
 
+    public static Role byColor(String color) {
+        for (Role role : Role.values()) {
+            if (role.color.equals(color) || role.color.equals("#" + color)) return role;
+        }
+        return null;
+    }
+
 }

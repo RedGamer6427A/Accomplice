@@ -7,7 +7,6 @@
 - kill = undiscovered
 - fiend timer in sidebar
 - shop stats aggregator
-- setrole command
 - better spec menu + f to open
 - faster shop interactions
   - chat heads
@@ -15,16 +14,22 @@
 - sin sanc fix
 - chat mentions
 - /msg blocker (anti-ghost)
-- game review in voting menu
 - Images instead of heads for voting
 - round review in voting menu / tab list
 - round list stats style but like logs
 - better command system
 - pregame message delayer ~3s
 
+- add more role/body context ideas
+- display killers role if possible
+- start sounds?
+- win effects?
+- fix round results when joining in end phase having the wrong timings
+
 ### DONE
 - better voting menu
 - accomplice toggle feature integration
+- setrole command
 
 
 ### DISCARDED

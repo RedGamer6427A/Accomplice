@@ -8,20 +8,20 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 @Slf4j
 public class RootCommand {
 
-    private static LiteralArgumentBuilder<FabricClientCommandSource> root;
+    private LiteralArgumentBuilder<FabricClientCommandSource> root;
 
-    public static void init() {
+    public void init() {
         root = ClientCommands.literal("accomplice");
     }
 
-    public static LiteralArgumentBuilder<FabricClientCommandSource> get() {
+    public LiteralArgumentBuilder<FabricClientCommandSource> get() {
         LiteralArgumentBuilder<FabricClientCommandSource> result = root;
         // so addNode warns
         root = null;
         return result;
     }
 
-    public static void addNode(LiteralArgumentBuilder<FabricClientCommandSource> builder) {
+    public void addNode(LiteralArgumentBuilder<FabricClientCommandSource> builder) {
         if (root != null) {
             root.then(builder);
         } else {

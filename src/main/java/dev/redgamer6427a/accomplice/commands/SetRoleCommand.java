@@ -4,7 +4,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.redgamer6427a.accomplice.Accomplice;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
 import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.Role;
 import dev.redgamer6427a.accomplice.util.Messages;
@@ -26,7 +25,7 @@ public class SetRoleCommand {
                              .then(ClientCommands.argument("player", StringArgumentType.word())
                                                  .suggests((ctx, builder) -> {
 
-                                                     Collection<String> playerNames = RoundDataManager.getCurrent()
+                                                     Collection<String> playerNames = Accomplice.getRoundDataService()
                                                                                                       .getPlayers()
                                                                                                       .keySet();
                                                      String current = ctx.getArgument("player", String.class)
@@ -119,7 +118,7 @@ public class SetRoleCommand {
 
 
                                                                          if (player.equals("everyone")) {
-                                                                             RoundDataManager.getCurrent()
+                                                                             Accomplice.getRoundDataService()
                                                                                              .getPlayers()
                                                                                              .values()
                                                                                              .forEach(
@@ -129,7 +128,7 @@ public class SetRoleCommand {
                                                                              return 1;
                                                                          }
 
-                                                                         if (!RoundDataManager.getCurrent()
+                                                                         if (!Accomplice.getRoundDataService()
                                                                                               .getPlayers()
                                                                                               .containsKey(player)) {
                                                                              Messages.displayErrorMessage(
@@ -137,7 +136,7 @@ public class SetRoleCommand {
                                                                              return 0;
                                                                          }
 
-                                                                         RoundDataManager.getCurrent()
+                                                                         Accomplice.getRoundDataService()
                                                                                          .getPlayers()
                                                                                          .get(player)
                                                                                          .setRole(role);

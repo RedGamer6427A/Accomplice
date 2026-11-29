@@ -1,7 +1,7 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
+import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
 import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.Role;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
@@ -45,7 +45,7 @@ public class ChatColorFeature extends Feature {
     }
 
     private static Role roleOf(String name) {
-        RoundPlayer player = RoundDataManager.getCurrent().getPlayers().get(name);
+        RoundPlayer player = Accomplice.getRoundDataService().getPlayers().get(name);
         return player == null ? null : player.getRole();
     }
 

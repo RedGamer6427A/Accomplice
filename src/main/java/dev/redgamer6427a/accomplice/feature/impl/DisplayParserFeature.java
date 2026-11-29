@@ -1,11 +1,14 @@
 package dev.redgamer6427a.accomplice.feature.impl;
 
+import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
+import dev.redgamer6427a.accomplice.service.SidebarService;
 import dev.redgamer6427a.accomplice.model.BodyStatus;
+import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.Role;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
-import dev.redgamer6427a.accomplice.util.*;
+import dev.redgamer6427a.accomplice.util.MiniUtil;
+import dev.redgamer6427a.accomplice.util.Utilities;
 import net.minecraft.network.chat.Component;
 
 import java.util.EnumMap;
@@ -17,10 +20,17 @@ import java.util.regex.Pattern;
 
 public class DisplayParserFeature extends Feature {
 
-    private static final Pattern UNDISCOVERED = Pattern.compile("<!shadow><gray>☠<bold></bold></gray></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
-    private static final Pattern FOUND = Pattern.compile("<!shadow><dark_red>☠<bold></bold></dark_red></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
+    private static final Pattern UNDISCOVERED = Pattern.compile(
+            "<!shadow><gray>☠<bold></bold></gray></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
+    private static final Pattern FOUND = Pattern.compile(
+            "<!shadow><dark_red>☠<bold></bold></dark_red></!shadow><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
     private static final Pattern ALIVE = Pattern.compile("<bold></bold><head:[^/]*/><bold></bold><([^>]+)>([^<\\s]+)");
-    private static final Pattern DOCTOR_HEAL_ACTIONBAR = Pattern.compile("<red>❤</red> Healed by <yellow>([^<\\s]+)</yellow>!");
+    private static final Pattern DOCTOR_HEAL_ACTIONBAR = Pattern.compile(
+            "<red>❤</red> Healed by <yellow>([^<\\s]+)</yellow>!");
+
+    public static String properCase(String s) {
+        return Utilities.properCase(s);
+    }
 
     @Override
     public void onTabListUpdate(Component component) {
@@ -82,7 +92,7 @@ public class DisplayParserFeature extends Feature {
 
         }
 
-        RoundDataManager.getCurrent().submitData(data);
+        Accomplice.getRoundDataService().submitData(data);
 
         Map<Role, Pattern> patterns = new EnumMap<>(Role.class);
 
@@ -102,13 +112,27 @@ public class DisplayParserFeature extends Feature {
             Matcher m = e.getValue().matcher(miniMessage);
             if (m.find()) counts.put(e.getKey(), Integer.parseInt(m.group(1)));
         }
-        RoundDataManager.getCurrent().setRoleCounts(counts);
+        Accomplice.getRoundDataService().setRoleCounts(counts);
 
 
     }
 
-    public static String properCase(String s) {
-        return Utilities.properCase(s);
+    @Override
+    public void tick(long ticks) {
+
+        if (Accomplice.isEnabled() && Accomplice.getState() == GameState.PLAYING && Accomplice.getRoundDataService()
+                                                                                              .getGameID() == -1) {
+            if (!SidebarService.getSidebarLines().isEmpty() && MiniUtil.getPlainText(SidebarService.getSidebarLines().getLast()).startsWith("#")) {
+                try {
+                    int gameId = Integer.parseInt(MiniUtil.getPlainText(SidebarService.getSidebarLines().getLast()).substring(1));
+                    Accomplice.getRoundDataService().setGameID(gameId);
+
+                } catch (NumberFormatException _) {
+
+                }
+            }
+        }
+
     }
 
     @Override
@@ -117,7 +141,8 @@ public class DisplayParserFeature extends Feature {
         Matcher m = DOCTOR_HEAL_ACTIONBAR.matcher(MiniUtil.toMini(message));
         if (m.lookingAt()) {
             String name = m.group(1);
-            RoundDataManager.getCurrent().submitData(Map.of(name, new RoundPlayer(name, Role.DOCTOR, BodyStatus.ALIVE)));
+            Accomplice.getRoundDataService()
+                      .submitData(Map.of(name, new RoundPlayer(name, Role.DOCTOR, BodyStatus.ALIVE)));
         }
 
     }

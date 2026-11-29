@@ -3,9 +3,9 @@ package dev.redgamer6427a.accomplice.feature.impl;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.screen.VotingScreen;
 import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.MapData;
+import dev.redgamer6427a.accomplice.screen.VotingScreen;
 import dev.redgamer6427a.accomplice.util.Messages;
 import lombok.Getter;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -35,100 +35,24 @@ public class VotingMenuFeature extends Feature {
     private static KeyMapping toggleKey;
 
 
-
-
     private static boolean wasDown = false;
-    public void initHud() {
+    @Getter
+    private static List<MapData> data = new ArrayList<>();
+    private static int spamCD = 0;
 
-
-        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.accomplice.toggle_voting_menu",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_F,
-                getKeyMapCategory()
-        ));
-
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-
-            boolean down = toggleKey.isDown();
-            if (!wasDown && down) {
-                if (!isVoting || client.player == null) return;
-                System.out.println("A");
-                toggle();
-            }
-            wasDown = down;
-
+    public static void enable() {
+        isEnabled = true;
+        Minecraft.getInstance().execute(() -> {
+            Minecraft.getInstance().gui.setScreen(new VotingScreen());
         });
     }
 
-    private void toggle () {
-        if (!isEnabled) {
-            enable();
-        } else {
-            disable();
-        }
-    }
-
-    public static void enable () {
-        isEnabled = true;
-        Minecraft.getInstance().gui.setScreen(new VotingScreen());
-    }
-
-    public static void disable () {
+    public static void disable() {
         wasDown = true;
         isEnabled = false;
-        Minecraft.getInstance().gui.setScreen(null);
-    }
-
-    @Override
-    public void stateChange(GameState oldState, GameState newState) {
-
-        if (isVoting && newState != GameState.END) {
-            disable();
-            isVoting = false;
-            Messages.displayDebugMessage("Voting Menu Disabled");
-        } else if (!isVoting && newState == GameState.END) {
-//            enable();
-            isVoting = true;
-            Messages.displayDebugMessage("Voting Menu Enabled");
-        }
-    }
-
-    @Getter
-    private static List<MapData> data = new ArrayList<>();
-
-    @Override
-    protected Set<GameState> enabledIn() {
-        return Set.of(GameState.END);
-    }
-
-    @Override
-    public void tick(long ticks) {
-
-
-        if (Minecraft.getInstance().player == null ) return;
-
-        List<ItemStack> items = Minecraft.getInstance().player.inventoryMenu.getItems();
-//        System.out.println("-- SPAMMY --");
-        int i = 0;
-        //if (true) {
-            data = new ArrayList<>();
-            for (ItemStack item : items) {
-
-//                         System.out.println(i +": "+ item.typeHolder().getRegisteredName());
-                i++;
-
-                if (i > 20 && i <= 25) {
-                    MapData map = parseMapItem(item, i);
-                    if (map != null) {
-                        data.add(map);
-                    }
-                }
-
-            }
-     //   }
-
-        if (spamCD > 0) spamCD--;
+        Minecraft.getInstance().execute(() -> {
+            Minecraft.getInstance().gui.setScreen(null);
+        });
 
     }
 
@@ -172,8 +96,6 @@ public class VotingMenuFeature extends Feature {
 
     }
 
-    private static int spamCD = 0;
-
     public static void changeMapVote(int slot) {
         if (spamCD >= 300) return;
 
@@ -182,35 +104,86 @@ public class VotingMenuFeature extends Feature {
 
         if (player == null || Accomplice.getState() != GameState.END) return;
 
-//        MultiPlayerGameMode gm = mc.gameMode;
-//
-//        if (gm == null) return;
-
-//        AbstractContainerMenu menu = player.containerMenu; // inventory menu if no screen open
-//        int containerId = menu.containerId;
-
-        // left click
-        player.connection.sendChat("@votemap "+(slot-20));
-//        gm.handleContainerInput(containerId, slot-1, 0, ContainerInput.PICKUP, player);
-//
+        player.connection.sendChat("@votemap " + (slot - 20));
         spamCD += 50;
 
-//        for (MapData mapData : data) {
-//            if (mapData.slot() == slot) {
-//                if (mapData.selected) {
-//                    mapData.selected = false;
-//                    mapData.voteCount = mapData.voteCount() -1;
-//                } else {
-//                    mapData.selected = true;
-//                    mapData.voteCount = mapData.voteCount() +1;
-//                }
-//            }
-//        }
 
     }
 
     public static String formatMapName(MapData mapData) {
         return mapData.name().replace("[TEST]", "<blue>[TEST]");
+    }
+
+    public void initHud() {
+
+
+        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.accomplice.toggle_voting_menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_F,
+                getKeyMapCategory()
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+
+            boolean down = toggleKey.isDown();
+            if (!wasDown && down) {
+                if (!isVoting || client.player == null) return;
+                toggle();
+            }
+            wasDown = down;
+
+        });
+    }
+
+    private void toggle() {
+        if (!isEnabled) {
+            enable();
+        } else {
+            disable();
+        }
+    }
+
+    @Override
+    public void stateChange(GameState oldState, GameState newState) {
+
+        if (isVoting && newState != GameState.END) {
+            disable();
+            isVoting = false;
+            Messages.displayDebugMessage("Voting Menu Disabled");
+        } else if (!isVoting && newState == GameState.END) {
+            isVoting = true;
+            Messages.displayDebugMessage("Voting Menu Enabled");
+        }
+    }
+
+    @Override
+    protected Set<GameState> enabledIn() {
+        return Set.of(GameState.END);
+    }
+
+    @Override
+    public void tick(long ticks) {
+
+
+        if (Minecraft.getInstance().player == null) return;
+
+        List<ItemStack> items = Minecraft.getInstance().player.inventoryMenu.getItems();
+        int i = 0;
+        data = new ArrayList<>();
+        for (ItemStack item : items) {
+
+            i++;
+
+            if (i > 20 && i <= 25) {
+                MapData map = parseMapItem(item, i);
+                if (map != null) {
+                    data.add(map);
+                }
+            }
+
+        }
+
+        if (spamCD > 0) spamCD--;
+
     }
 
 }

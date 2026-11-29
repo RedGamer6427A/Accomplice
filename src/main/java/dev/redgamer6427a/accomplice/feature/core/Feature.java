@@ -35,8 +35,6 @@ public class Feature {
 
     public void onSidebarTitleUpdate(@Nullable Component component) {}
 
-    @SuppressWarnings({"unused", "EmptyMethod"})
-    public void onPlayerLeave(String name) {}
 
     public Component onEditNameTag(Component component) {return component;}
 

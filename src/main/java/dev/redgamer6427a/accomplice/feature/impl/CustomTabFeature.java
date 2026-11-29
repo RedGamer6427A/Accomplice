@@ -4,7 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
+import dev.redgamer6427a.accomplice.service.RoundDataService;
 import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.Role;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
@@ -67,7 +67,7 @@ public class CustomTabFeature extends Feature {
             return;
 
         // CALCULATE
-        RoundDataManager mgr = RoundDataManager.getCurrent();
+        RoundDataService mgr = Accomplice.getRoundDataService();
 
         int playersPerColumn = 10;
         List<RoundPlayer> allPlayers = new ArrayList<>(mgr.getPlayers().values());
@@ -178,7 +178,7 @@ public class CustomTabFeature extends Feature {
 
     private void drawRoleCounts(GuiGraphicsExtractor graphics, Font font, int topPadding) {
 
-        RoundDataManager mgr = RoundDataManager.getCurrent();
+        RoundDataService mgr = Accomplice.getRoundDataService();
 
         Map<Role, Integer> roles = mgr.getRoleCounts();
         Map<Role, Integer> deadRoles = new EnumMap<>(Role.class);

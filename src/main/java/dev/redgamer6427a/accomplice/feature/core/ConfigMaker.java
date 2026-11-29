@@ -1,8 +1,8 @@
 package dev.redgamer6427a.accomplice.feature.core;
 
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.config.AccompliceConfig;
-import dev.redgamer6427a.accomplice.manager.FeatureManager;
 
 public class ConfigMaker {
 
@@ -10,7 +10,7 @@ public class ConfigMaker {
 
         AccompliceConfig config = AccompliceConfig.accompliceConfig();
 
-        for (Feature feature : FeatureManager.getFeatures()) {
+        for (Feature feature : Accomplice.getFeaturesService().getFeatures()) {
             feature.makeConfigOptions(config);
         }
 

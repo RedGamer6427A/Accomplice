@@ -1,4 +1,4 @@
-package dev.redgamer6427a.accomplice.manager;
+package dev.redgamer6427a.accomplice.service;
 
 import dev.redgamer6427a.accomplice.feature.core.Feature;
 import lombok.Getter;
@@ -6,12 +6,12 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FeatureManager {
+public class FeaturesService {
 
     @Getter
-    private static final List<Feature> features = new ArrayList<>();
+    private  final List<Feature> features = new ArrayList<>();
 
-    public static void registerFeature(Feature feature) {
+    public  void registerFeature(Feature feature) {
         feature.init();
         features.add(feature);
     }

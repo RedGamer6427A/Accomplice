@@ -2,8 +2,8 @@ package dev.redgamer6427a.accomplice.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.redgamer6427a.accomplice.Accomplice;
 import dev.redgamer6427a.accomplice.feature.core.Feature;
-import dev.redgamer6427a.accomplice.manager.FeatureManager;
 import net.minecraft.client.renderer.entity.DisplayRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Display;
@@ -29,7 +29,7 @@ public class MixinTextDisplayRenderer {
 
         final Component[] text = {textDisplay.getText()};
 
-        FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> text[0] = feature.onEditNameTag(text[0]));
+        Accomplice.getFeaturesService().getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> text[0] = feature.onEditNameTag(text[0]));
 
         Display.TextDisplay.LineSplitter wrappedSplitter = (component, width) -> splitter.split(text[0], width);
         return original.call(textDisplay, wrappedSplitter);

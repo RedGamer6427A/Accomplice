@@ -1,6 +1,6 @@
 package dev.redgamer6427a.accomplice.feature.core;
 
-import dev.redgamer6427a.accomplice.manager.FeatureManager;
+import dev.redgamer6427a.accomplice.Accomplice;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.Minecraft;
@@ -15,7 +15,7 @@ public class WorldFeatureHook {
         UseItemCallback.EVENT.register((player, level, hand) -> {
             if (level.isClientSide() && player == Minecraft.getInstance().player
                     && hand == InteractionHand.MAIN_HAND) {
-                FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> feature.onInteract(hand));
+                Accomplice.getFeaturesService().getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> feature.onInteract(hand));
             }
             return InteractionResult.PASS;
         });
@@ -27,7 +27,7 @@ public class WorldFeatureHook {
                 BlockPos pos = hit.getBlockPos();
                 Direction face = hit.getDirection(); // clicked face
                 // your code
-                FeatureManager.getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> feature.onRightClickBlock(hand, pos, face, hit));
+                Accomplice.getFeaturesService().getFeatures().stream().filter(Feature::shouldRun).forEach(feature -> feature.onRightClickBlock(hand, pos, face, hit));
 
             }
             return InteractionResult.PASS; // SUCCESS/FAIL to cancel

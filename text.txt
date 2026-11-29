@@ -73,3 +73,4 @@
 <gold>🔥<white> <red>LagSlayer detected!<white> Attempting to recover the game automatically. However, if anything goes wrong, please re-join the game.
 
 <#2AD42A>✔</#2AD42A> <yellow>Sinister Sanctuary</yellow> will be the next map.
+                          <bold>‌‌‌</bold><#FF4242><hover:show_text:'<gray>Ocros was hit into an explosion by certainlynotant'>Ocros <dark_red>☠</dark_red></hover></#FF4242>, <#FF4242><hover:show_text:'<gray>_Jefda was killed by Sdeign'>_Jefda <#808080>☠

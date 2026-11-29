@@ -2,8 +2,8 @@ package dev.redgamer6427a.accomplice.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.redgamer6427a.accomplice.Accomplice;
+import dev.redgamer6427a.accomplice.feature.impl.RoundInfoReaderFeature;
 import dev.redgamer6427a.accomplice.feature.impl.VotingMenuFeature;
-import dev.redgamer6427a.accomplice.manager.RoundDataManager;
 import dev.redgamer6427a.accomplice.model.BodyStatus;
 import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.MapData;
@@ -20,8 +20,8 @@ import java.util.Map;
 public class InfoCommand {
 
     private static final Map<GameState, String> stateColors = Map.of(
-            GameState.END, "purple", GameState.STARTING, "yellow", GameState.INACTIVE, "unknown_role", GameState.PLAYING,
-            "green", GameState.WAITING, "pink"
+            GameState.END, "purple", GameState.STARTING, "yellow", GameState.INACTIVE, "unknown_role",
+            GameState.PLAYING, "green", GameState.WAITING, "pink"
 
     );
 
@@ -29,24 +29,24 @@ public class InfoCommand {
         return ClientCommands.literal("info").executes(context -> {
 
             try {
+
                 Messages.displayInfoMessage("<gray><strikethrough>                  ");
                 Messages.displayInfoMessage("Enabled: " + (Accomplice.isEnabled() ? "<green>true" : "<red>false"));
                 Messages.displayInfoMessage(
                         "State: <" + stateColors.get(Accomplice.getState()) + ">" + Accomplice.getState());
                 if (Accomplice.getState().equals(GameState.PLAYING) || Accomplice.getState().equals(GameState.END)) {
+                    Messages.displayInfoMessage("Game ID: "+Accomplice.getRoundDataService().getGameID());
                     Messages.displayInfoMessage("");
                     Messages.displayInfoMessage("<u>Players:<reset> ");
                     Messages.displayInfoMessage("");
-                    for (RoundPlayer rp : RoundDataManager.getCurrent().getPlayers().values()) {
+                    for (RoundPlayer rp : Accomplice.getRoundDataService().getPlayers().values()) {
 
                         String roleColor = rp.getRole() == null ? "<unknown_role>" : "<" + rp.getRole()
                                                                                              .getColor() + ">";
 
                         String deathIcon = rp.getBodyStatus() == BodyStatus.ALIVE ? MiniUtil.padding(
-                                10) : (rp.getBodyStatus() == BodyStatus.FOUND ?
-                                       "<!shadow><dark_red>☠" + MiniUtil.padding(
-                                2) + "</dark_red></!shadow>" : "<!shadow" + "><gray" + ">☠" + MiniUtil.padding(
-                                2) + "</gray" + "></!shadow>");
+                                10) : (rp.getBodyStatus() == BodyStatus.FOUND ? "<dark_red>☠" + MiniUtil.padding(
+                                2) + "</dark_red>" : "<gray>☠" + MiniUtil.padding(2) + "</gray>");
 
                         Messages.displayInfoMessage("<gray> -  " + deathIcon + roleColor + rp.getName());
 
@@ -73,9 +73,9 @@ public class InfoCommand {
                         if (mapData.selected()) message += "<green>";
                         else message += "<white>";
 
-                        message += "<hover:show_text:'<white>Made by "+ mapData.author()
-                                                                                    .replace("&", "<gray>&<white>")
-                                                                                    .replace(",", "<gray>,<white>")+"'>";
+                        message += "<hover:show_text:'<white>Made by " + mapData.author()
+                                                                                .replace("&", "<gray>&<white>")
+                                                                                .replace(",", "<gray>,<white>") + "'>";
 
                         message += VotingMenuFeature.formatMapName(mapData);
                         message += "<reset>";
@@ -97,6 +97,8 @@ public class InfoCommand {
                 }
 
                 Messages.displayInfoMessage("<gray><strikethrough>                  ");
+
+
                 return 1;
             } catch (Exception e) {
                 LoggerFactory.getLogger(Accomplice.MOD_ID).error("Something went wrong while dumping info.", e);

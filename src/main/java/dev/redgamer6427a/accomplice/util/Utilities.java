@@ -1,5 +1,7 @@
 package dev.redgamer6427a.accomplice.util;
 
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.redgamer6427a.accomplice.mixin.GuiGraphicsExtractorAccessor;
 import dev.redgamer6427a.accomplice.model.MapData;
@@ -8,6 +10,8 @@ import dev.redgamer6427a.accomplice.rendering.HGradientRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.ClientAsset;
@@ -18,6 +22,7 @@ import org.joml.Matrix3x2f;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 public class Utilities {
     private static final int[][] FACES = {{8, 0, 40, 0},  // top
@@ -316,6 +321,9 @@ public class Utilities {
                 Math.round((b1 + m) * 255)
         );
     }
+
+    private static BiMap<UUID, String> cache = HashBiMap.create();
+
 }
 
 

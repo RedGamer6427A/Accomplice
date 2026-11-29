@@ -12,7 +12,7 @@ public class ToggleMinimessageViewerCommand {
     @SuppressWarnings("SpellCheckingInspection")
 
     public static LiteralArgumentBuilder<FabricClientCommandSource> command(){
-        return ClientCommands.literal("toggleminiviewer").executes(context -> {
+        return ClientCommands.literal("miniviewer").executes(context -> {
             isEnabled = !isEnabled;
             Messages.displayInfoMessage((isEnabled ? "<green>Enabled" : "<red>Disabled") + " <reset>the minimessage viewer.");
             return 1;
