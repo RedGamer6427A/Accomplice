@@ -2,7 +2,12 @@ package dev.redgamer6427a.accomplice.util;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.authlib.properties.Property;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.serialization.JsonOps;
 import dev.redgamer6427a.accomplice.mixin.GuiGraphicsExtractorAccessor;
 import dev.redgamer6427a.accomplice.model.MapData;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
@@ -10,26 +15,30 @@ import dev.redgamer6427a.accomplice.rendering.HGradientRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.ClientAsset;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.PlayerSkin;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.level.storage.TagValueOutput;
 import org.joml.Matrix3x2f;
 
 import java.io.InputStream;
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 public class Utilities {
     private static final int[][] FACES = {{8, 0, 40, 0},  // top
             {8, 8, 40, 8},  // front
             {16, 8, 48, 8}   // side
     };
-
+    private static BiMap<UUID, String> cache = HashBiMap.create();
 
     /**
      * Capitalizes the first letter of the given string.
@@ -41,6 +50,35 @@ public class Utilities {
         return s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
     }
 
+    public static Optional<String> getSkinUrl(ItemStack stack) {
+        ResolvableProfile profile = stack.get(DataComponents.PROFILE);
+        if (profile == null) return Optional.empty();
+
+        for (Property prop : profile.partialProfile().properties().get("textures")) {
+            String json = new String(
+                    Base64.getDecoder().decode(prop.value()),
+                    StandardCharsets.UTF_8
+            );
+            JsonObject skin = JsonParser.parseString(json).getAsJsonObject()
+                                        .getAsJsonObject("textures")
+                                        .getAsJsonObject("SKIN");
+            if (skin != null && skin.has("url")) {
+                return Optional.of(skin.get("url").getAsString());
+            }
+        }
+        return Optional.empty();
+    }
+
+    public static JsonElement entityToJson(Entity entity) {
+        TagValueOutput output = TagValueOutput.createWithContext(
+                ProblemReporter.DISCARDING,
+                entity.registryAccess()
+        );
+        entity.save(output);
+        CompoundTag tag = output.buildResult();
+        return NbtOps.INSTANCE.convertTo(JsonOps.INSTANCE, tag);
+    }
+
     /**
      * A utility method for getting the length of the longest name out of a set of players with a specified font.
      * @param font the specified font.
@@ -49,7 +87,7 @@ public class Utilities {
      */
     public static int getMaxNameWidth(Font font, List<RoundPlayer> players) {
         int widest = 0;
-        for (RoundPlayer p : players)
+        for (RoundPlayer p : new ArrayList<>(players))
             widest = Math.max(
                     widest, font.width(
                             MiniUtil.fromMini("<head:" + p.getName() + "><b>\u200C\u200C\u200C</b>" + p.getName()))
@@ -58,7 +96,8 @@ public class Utilities {
     }
 
     /**
-     * A utility method for getting the length of the longest string out of a set of maps and an initial value with a specified font.
+     * A utility method for getting the length of the longest string out of a set of maps and an initial value with a
+     * specified font.
      * @param font the specified font.
      * @param maps the set of maps.
      * @param init the initial value.
@@ -108,7 +147,6 @@ public class Utilities {
     public static String parameterize(String main, Object... oList) {
         return parameterize(main, Arrays.asList(oList));
     }
-
 
     /**
      * Adjusts a color by saturation, brightness or opacity.
@@ -247,7 +285,6 @@ public class Utilities {
         return String.format("%06x", argb & 0xFFFFFF);
     }
 
-
     /**
      * Shifts a value in HSV.
      * @param hex the hex input, as a string.
@@ -321,8 +358,6 @@ public class Utilities {
                 Math.round((b1 + m) * 255)
         );
     }
-
-    private static BiMap<UUID, String> cache = HashBiMap.create();
 
 }
 

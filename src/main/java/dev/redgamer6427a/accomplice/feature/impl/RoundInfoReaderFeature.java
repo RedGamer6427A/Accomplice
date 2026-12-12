@@ -45,6 +45,15 @@ public class RoundInfoReaderFeature extends Feature {
             lookForRoundInfo = true;
             disableIn = 20;
             mc.player.connection.sendChat("@viewroundinfo");
+
+            if (MiniUtil.getPlainText(Accomplice.getSidebarService().getCurrentTitle()).startsWith("Fiend")) {
+                gameData.setWinningTeam(Team.FIENDS);
+            } else if (MiniUtil.getPlainText(Accomplice.getSidebarService().getCurrentTitle()).startsWith("Criminal")) {
+                gameData.setWinningTeam(Team.CRIMINALS);
+            } else {
+                gameData.setWinningTeam(Team.CIVILIANS);
+            }
+
         }
         if (disableIn == 0) {
             lookForRoundInfo = false;
@@ -76,7 +85,7 @@ public class RoundInfoReaderFeature extends Feature {
                 }
             }
         }
-        getIn = 10;
+        getIn = 30;
 
 
     }

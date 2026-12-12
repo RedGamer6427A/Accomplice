@@ -68,5 +68,4 @@ public class Feature {
 
     public void makeConfigOptions(AccompliceConfig config) {}
 
-
 }

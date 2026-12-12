@@ -1,9 +1,4 @@
 ### NOT DONE
-- replay integration
-- round info collector & aggregator
-- stats collector 
-- instant role set via title or chat
-- pregame/waiting tab list? or better tab list?
 - kill = undiscovered
 - fiend timer in sidebar
 - shop stats aggregator
@@ -11,7 +6,6 @@
 - faster shop interactions
   - chat heads
 - switch over to inv votes (freeze slot map)
-- sin sanc fix
 - chat mentions
 - /msg blocker (anti-ghost)
 - Images instead of heads for voting
@@ -25,12 +19,32 @@
 - start sounds?
 - win effects?
 - fix round results when joining in end phase having the wrong timings
+- current map token count display
+- ignore todo feature
+  - list
+  - add
+  - remove
+  - player online checker or sum
+  - long term storage for todo's
+  - 
+
+### FEATURE
+- replay integration
+- add maps to round data
+- stats collector
+- pregame/waiting tab list? or better tab list?
+
+### BUGFIX
+- instant role set via title or chat
+
 
 ### DONE
+- spectator mode instinct with colors (also dbs)
+- all role dead alert
+- round info collector & aggregator
 - better voting menu
 - accomplice toggle feature integration
 - setrole command
-
 
 ### DISCARDED
 - accusation scanner?

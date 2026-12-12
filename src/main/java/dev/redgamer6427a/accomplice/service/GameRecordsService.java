@@ -5,6 +5,8 @@ import com.google.gson.JsonSyntaxException;
 import dev.redgamer6427a.accomplice.feature.impl.RoundInfoReaderFeature;
 import dev.redgamer6427a.accomplice.model.DeathCause;
 import dev.redgamer6427a.accomplice.model.GameData;
+import dev.redgamer6427a.accomplice.model.Team;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
 
@@ -26,6 +28,7 @@ public class GameRecordsService {
 
     private final ReentrantLock lock = new ReentrantLock();
     private final Gson gson = new Gson(); // compact output, no pretty printing: one object = one line
+    @Getter
     private final Map<Integer, GameData> games = new LinkedHashMap<>();
 
     private Path folder() {
@@ -78,7 +81,7 @@ public class GameRecordsService {
             if (corrupt) {
                 writeAllLocked();
             }
-            fixUnknownDeaths();
+            fixData();
         } catch (IOException e) {
             log.error("Failed to load game records", e);
         } finally {
@@ -161,16 +164,24 @@ public class GameRecordsService {
      * It only writes to the file if it actually finds something it can fix.
      * Only call this with clean data!
      */
-    private void fixUnknownDeaths() {
+    private void fixData() {
         try {
             int changedSomething = 0;
             for (Map.Entry<Integer, GameData> entry : games.entrySet()) {
                 for (GameData.GameDataPlayer player : new ArrayList<>(entry.getValue().players())) {
                     if (player.deathCause() == DeathCause.UNKNOWN && player.killer() != null) {
-                        RoundInfoReaderFeature.KillCauseResult killCauseResult = RoundInfoReaderFeature.getKillCauseResult(player.killer());
+                        RoundInfoReaderFeature.KillCauseResult killCauseResult =
+                                RoundInfoReaderFeature.getKillCauseResult(
+                                player.killer());
                         if (killCauseResult.deathCause() != DeathCause.UNKNOWN) {
                             entry.getValue().players().remove(player);
-                            entry.getValue().players().add(new GameData.GameDataPlayer(player.name(), player.role(), killCauseResult.deathCause(), killCauseResult.killer(), player.bodyStatus()));
+                            entry.getValue()
+                                 .players()
+                                 .add(new GameData.GameDataPlayer(
+                                         player.name(), player.role(),
+                                         killCauseResult.deathCause(),
+                                         killCauseResult.killer(), player.bodyStatus()
+                                 ));
                             changedSomething++;
                         }
                     }
@@ -184,8 +195,42 @@ public class GameRecordsService {
                 saveAll();
             }
 
+
+            changedSomething = 0;
+            for (Map.Entry<Integer, GameData> entry : new ArrayList<>(games.entrySet())) {
+                Team winningTeam = entry.getValue().winningTeam();
+                if (winningTeam == null) {
+                    games.remove(entry.getKey());
+
+                    for (GameData.GameDataPlayer player : entry.getValue().players()) {
+                        if (player.bodyStatus().isDead() || player.role() == null) continue;
+                        winningTeam = player.role().getTeam();
+                        if (winningTeam == Team.FIENDS) break;
+                    }
+
+
+                    if (winningTeam == null) continue;
+
+                    games.put(
+                            entry.getKey(), new GameData(
+                                    entry.getValue().id(), entry.getValue().time(), entry.getValue().players(),
+                                    entry.getValue().startedAt(), entry.getValue().endedAt(),
+                                    winningTeam
+                            )
+                    );
+                    changedSomething++;
+                }
+            }
+
+            if (changedSomething > 0) {
+
+                if (changedSomething == 1) log.info("Fixed 1 round's data.");
+                else log.info("Fixed {} rounds' data.", changedSomething);
+                saveAll();
+            }
+
         } catch (Exception e) {
-            log.error("Failed to fix unknown deaths", e);
+            log.error("Failed to fix data", e);
         }
 
     }

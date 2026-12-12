@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ClientPacketListenerMixin",
+    "EntityMixin",
     "TextDisplayAccessor"
   ],
   "injectors": {
@@ -16,6 +17,7 @@
   "client": [
     "GuiGraphicsExtractorAccessor",
     "HudMixin",
+    "MinecraftMixin",
     "MixinTextDisplayRenderer",
     "PlayerTabOverlayMixin",
     "TextDisplayAccessor"

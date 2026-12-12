@@ -256,6 +256,7 @@ public class VotingScreen extends Screen {
             );
 
         }
+        super.extractRenderState(graphics, mouseX, mouseY, a);
 
     }
 

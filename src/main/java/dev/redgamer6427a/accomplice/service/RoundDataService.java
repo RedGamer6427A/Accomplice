@@ -1,6 +1,8 @@
 package dev.redgamer6427a.accomplice.service;
 
 
+import dev.redgamer6427a.accomplice.Accomplice;
+import dev.redgamer6427a.accomplice.model.GameState;
 import dev.redgamer6427a.accomplice.model.Role;
 import dev.redgamer6427a.accomplice.model.RoundPlayer;
 import dev.redgamer6427a.accomplice.util.Messages;
@@ -8,6 +10,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 @Getter
@@ -36,6 +39,9 @@ public class RoundDataService {
     }
 
     public void submitData(Map<String, RoundPlayer> roundPlayers) {
+
+        Map<Role, Integer> remainingBegin = getRemaining();
+
         for (RoundPlayer roundPlayer : roundPlayers.values()) {
             if (players.containsKey(roundPlayer.getName()) && roundPlayer.getRole() != null && players.get(
                     roundPlayer.getName()).getRole() == null) {
@@ -46,14 +52,38 @@ public class RoundDataService {
                                                                      .getBodyStatus()
                                                                      .ordinal() < roundPlayer.getBodyStatus()
                                                                                              .ordinal()) {
-                players.get(roundPlayer.getName()).setBodyStatus(roundPlayer.getBodyStatus());
+
                 Messages.displayDebugMessage("Setting " + roundPlayer.getName() + " to " + roundPlayer.getBodyStatus());
+                players.get(roundPlayer.getName()).setBodyStatus(roundPlayer.getBodyStatus());
+
             }
 
             if (!players.containsKey(roundPlayer.getName())) {
                 players.put(roundPlayer.getName(), roundPlayer);
             }
         }
+
+        Map<Role, Integer> remainingEnd = getRemaining();
+
+        if (Accomplice.getState() != GameState.PLAYING) return;
+
+        for (Map.Entry<Role, Integer> entry : remainingEnd.entrySet()) {
+            if (entry.getValue() == 0 && remainingBegin.get(entry.getKey()) > 0) {
+                if (roleCounts.getOrDefault(entry.getKey(), 0) == 1) {
+                    Messages.displayInfoMessage("The <" + entry.getKey().getColor() + ">" + entry.getKey()
+                                                                                                 .name()
+                                                                                                 .toLowerCase(
+                                                                                                         Locale.ROOT) + " <white>is dead.");
+                } else {
+                    Messages.displayInfoMessage("All <" + entry.getKey().getColor() + ">" + entry.getKey()
+                                                                                                 .name()
+                                                                                                 .toLowerCase(
+                                                                                                         Locale.ROOT) + "s <white>are dead.");
+
+                }
+            }
+        }
+
     }
 
 
